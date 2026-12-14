@@ -7,11 +7,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="단열 실험실">
+<meta name="apple-mobile-web-app-title" content="군고구마 실험실">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>단열 실험실 · 군고구마 &amp; 얼음</title>
+<title>군고구마 단열 실험실</title>
 <meta name="claude:search" content="초등 5학년 과학 '열과 우리 생활' 단원의 가상 단열 실험 도구입니다. 학생이 코인 12개로 통, 감쌀 재료, 뚜껑을 골라 군고구마 보온 장치를 설계하고, 30분 동안 온도가 내려가는 시뮬레이션을 본 뒤 1차·2차 보고서와 보고서 이미지를 만들고, 마지막에 벽돌깨기·버블·두더지·점프·컵 돌리기·벽 쌓기 등 단열을 주제로 한 미니게임 7가지를 합니다. 자주색 고구마 껍질과 노란 속살 색을 쓴 태블릿용 화면입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,25 +32,13 @@
 --yamsoft:light-dark(#FFF0CC,#3A2B12);--hot:light-dark(#D9481F,#FF7A50);--hotsoft:light-dark(#FFE6DB,#3E1F16);
 --cool:light-dark(#2569B8,#80B6F2);--coolsoft:light-dark(#E4EFFB,#162A3E);--good:light-dark(#1C7F50,#62CF95);--goodsoft:light-dark(#E2F5EA,#143024);
 --warm:light-dark(#D9481F,#FF7A50);--warmsoft:light-dark(#FFE6DB,#3E1F16);--icy:light-dark(#0284C7,#38BDF8);--icysoft:light-dark(#E0F2FE,#123147)}}
-:root[data-mode=ice]{
---bg:#F0F7FC;--card:#FFFFFF;--ink:#132638;--mute:#556E82;--line:#CDE0EE;
---skin:#16486B;--skin2:#1E6091;--yam:#7DD3FC;--yamsoft:#E0F2FE;--hot:#0284C7;--hotsoft:#E0F2FE;
---cool:#1D4ED8;--coolsoft:#DBEAFE;--t1:#0EA5E9;--t2:#1D4ED8}
-@media(prefers-color-scheme:dark){:root[data-mode=ice]:not([data-theme=light]){
---bg:#0D1924;--card:#152534;--ink:#EAF4FB;--mute:#9BB8CE;--line:#284257;
---skin:#0F3552;--skin2:#16486B;--yam:#7DD3FC;--yamsoft:#123147;--hot:#38BDF8;--hotsoft:#123147;
---cool:#93C5FD;--coolsoft:#172E4A}}
-@supports (color:light-dark(#000,#fff)){:root[data-mode=ice]{
---bg:light-dark(#F0F7FC,#0D1924);--card:light-dark(#FFFFFF,#152534);--ink:light-dark(#132638,#EAF4FB);--mute:light-dark(#556E82,#9BB8CE);
---line:light-dark(#CDE0EE,#284257);--skin:light-dark(#16486B,#0F3552);--skin2:light-dark(#1E6091,#16486B);
---yam:light-dark(#7DD3FC,#7DD3FC);--yamsoft:light-dark(#E0F2FE,#123147);--hot:light-dark(#0284C7,#38BDF8);--hotsoft:light-dark(#E0F2FE,#123147);
---cool:light-dark(#1D4ED8,#93C5FD);--coolsoft:light-dark(#DBEAFE,#172E4A)}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;overscroll-behavior-y:none}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:hidden;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.15;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:hidden;overflow-x:clip;-webkit-tap-highlight-color:transparent;caret-color:var(--hot)}
+::selection{background:var(--yamsoft);color:var(--ink)}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.15;letter-spacing:-0.015em;text-wrap:balance;margin:0}
 button,input,textarea{font:inherit;color:inherit}
 button{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .mc img,.mlist img,.pot img,.photo img{pointer-events:none;-webkit-user-drag:none}
@@ -63,16 +51,16 @@ button{cursor:pointer}
 
 <style>
 .top{background:var(--skin);color:#FFF3E6}
-.top .in{max-width:1240px;margin:0 auto;padding:max(10px,env(safe-area-inset-top,0px)) max(20px,3vw,env(safe-area-inset-right,0px)) 10px max(20px,3vw,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.brand{font-family:var(--disp);font-size:22px;display:flex;align-items:center;gap:8px;white-space:nowrap}
-.brand svg{width:34px;height:24px}
-.who{background:rgba(255,255,255,.14);border-radius:99px;padding:4px 14px;font-size:15px;font-weight:700;white-space:nowrap}
-.steps{display:flex;gap:4px;margin:0 0 0 auto;padding:0;list-style:none;flex-wrap:wrap}
-.steps li{display:flex;align-items:center;gap:6px;padding:6px 12px 6px 6px;border-radius:99px;font-size:14px;color:rgba(255,243,230,.65);white-space:nowrap}
-.steps li b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.14);font-size:13px}
+.top .in{max-width:1240px;margin:0 auto;padding:max(10px,env(safe-area-inset-top,0px)) max(20px,3vw,env(safe-area-inset-right,0px)) 10px max(20px,3vw,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.brand{font-family:var(--disp);font-size:20px;display:flex;align-items:center;gap:7px;white-space:nowrap;flex:none}
+.brand svg{width:30px;height:22px}
+.who{background:rgba(255,255,255,.14);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:700;white-space:nowrap;flex:none}
+.steps{display:flex;gap:2px;margin:0 0 0 auto;padding:0;list-style:none;flex-wrap:nowrap;min-width:0}
+.steps li{display:flex;align-items:center;gap:5px;padding:5px 9px 5px 5px;border-radius:99px;font-size:13px;color:rgba(255,243,230,.68);white-space:nowrap}
+.steps li b{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.14);font-size:12px;flex:none}
 .steps li.done{color:#FFF3E6}.steps li.done b{background:var(--yam);color:#4A1830}
 .steps li.now{background:#FFF3E6;color:#4A1830;font-weight:700}.steps li.now b{background:var(--hot);color:#fff}
-@media(max-width:1100px){.steps li:not(.now) span{display:none}.steps li:not(.now){padding:6px}}
+@media(max-width:1180px){.steps li:not(.now) span{display:none}.steps li:not(.now){padding:5px}}
 main{max-width:1240px;margin:0 auto;padding:22px max(20px,3vw,env(safe-area-inset-right,0px)) 110px max(20px,3vw,env(safe-area-inset-left,0px))}
 .fsbtn{flex:none;width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.14);color:#FFF3E6;display:grid;place-items:center;margin-left:auto}
 .fsbtn svg{width:22px;height:22px}
@@ -138,39 +126,30 @@ html.lock .side.compact .parts{display:none}
 .hp{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:15px}.hp>span{width:128px;flex:none}.hp>i{flex:1;height:12px;background:var(--line);border-radius:8px;overflow:hidden}.hp b{display:block;height:100%;background:var(--hot)}.hp em{width:42px;text-align:right;font-style:normal}
 .observations{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}.observations caption{text-align:left;font-weight:bold;padding:10px 0}.observations th,.observations td{padding:10px;border-bottom:1px solid var(--line);text-align:right}.observations th:first-child{text-align:left}
 .observe-controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.observe-controls .btn{font-size:16px;padding:10px 16px}
-/* 모드 선택 · 탐구실 · 도감 배지 · 교차 검증 */
-.modepick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px}
-.mopt{display:grid;gap:4px;text-align:left;padding:12px 14px;border-radius:16px;border:2px solid rgba(255,255,255,.24);background:rgba(0,0,0,.18);color:#FFF3E6;transition:transform .08s,background .15s,border-color .15s}
-.mopt strong{font-family:var(--disp);font-size:21px;font-weight:400;display:flex;align-items:center;gap:6px}
-.mopt span{font-size:13.5px;color:rgba(255,243,230,.82);line-height:1.35}
-.mopt.on{background:#FFF3E6;color:#2B1A21;border-color:var(--yam);box-shadow:0 6px 20px rgba(0,0,0,.22)}
-.mopt.on span{color:#5A434D}
-:root[data-mode=ice] .mopt.on{color:#132638}:root[data-mode=ice] .mopt.on span{color:#3F5A70}
-.mopt:active{transform:scale(.98)}
+/* 탐구실 · 도감 · 8코인 참고 · 얼음 검증 */
+.hero-meta{margin:0 0 8px;font-size:14.5px;font-weight:500;color:#F0D2BE;letter-spacing:0.01em}
 .howband.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:860px){.howband.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.modepick{grid-template-columns:1fr}}
 /* Step 1 재료 탐구실 */
 .exp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 14px}
 .exp-head .ttl{margin:0}
-.exp-stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.exp-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
+.exp-grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:18px;align-items:start}
 .exp-stage{display:grid;gap:14px;align-content:start}
-.exp-fair{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--coolsoft);border-radius:14px;padding:10px 14px;font-size:15px}
-.exp-fair b{color:var(--cool)}
-.exp-preview{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:14px;align-items:center}
+.exp-fair{font-size:14.5px;color:var(--mute);padding-bottom:10px;border-bottom:1px solid var(--line)}
+.exp-fair b{color:var(--ink)}
+.exp-preview{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:14px;align-items:center}
 .exp-preview .photo img{width:100%;height:auto;display:block}
 .exp-act{display:grid;gap:10px;align-content:start}
 .exp-act h3{margin:0;font-size:24px}
 .exp-act .ds{margin:0;font-size:15px;color:var(--mute)}
 .pred-pills{display:flex;gap:6px;flex-wrap:wrap}
-.pred-pill{min-height:40px;padding:4px 12px;border-radius:99px;border:2px solid var(--line);background:var(--bg);font-size:14px;font-weight:700}
+.pred-pill{min-height:40px;padding:4px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-size:14px;font-weight:700}
 .pred-pill.on{border-color:var(--hot);background:var(--hotsoft);color:var(--hot)}
 .exp-runrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .exp-runrow .btn{min-height:48px;font-size:18px;padding:0 18px}
 .exp-msg{padding:10px 14px;border-radius:12px;background:var(--yamsoft);font-size:15px;font-weight:700}
 .exp-pins{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.pinchip{min-height:36px;padding:4px 12px;border-radius:99px;border:2px solid var(--line);background:var(--card);font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.pinchip{min-height:36px;padding:4px 11px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
 .pinchip i{width:10px;height:10px;border-radius:50%;display:inline-block}
 .pinchip.on{border-color:currentColor;background:var(--bg)}
 .exp-tbl{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
@@ -180,49 +159,41 @@ html.lock .side.compact .parts{display:none}
 .exp-pick{display:grid;gap:12px;align-content:start}
 .exp-pick .tabs button{padding:0 12px;font-size:15px}
 .exp-pick .mgrid{grid-template-columns:repeat(auto-fill,minmax(168px,1fr))}
-.mc.expcard .ct{justify-content:space-between}
-.ebadge{display:inline-flex;align-items:center;gap:4px;border-radius:99px;padding:3px 9px;font-size:12.5px;font-weight:700;line-height:1.2;width:fit-content}
+.mc.expcard{grid-template-rows:auto auto 1fr auto}
+.ebadge{display:inline-flex;align-items:center;gap:4px;border-radius:8px;padding:3px 8px;font-size:12.5px;font-weight:700;line-height:1.25;width:fit-content;font-variant-numeric:tabular-nums}
 .ebadge.tested{background:var(--goodsoft);color:var(--good)}
 .ebadge.tested.neg{background:var(--warmsoft);color:var(--warm)}
-.ebadge.untested{background:var(--bg);color:var(--mute);border:1px dashed var(--line)}
-.mc .ebwrap{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
-.nb-btn{min-height:42px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:6px}
-.nb-modal .card{max-width:760px;max-height:85vh;overflow:auto;width:100%}
+.mc .ebwrap{display:flex;flex-wrap:wrap;gap:4px}
+.mc .ebwrap:empty{display:none}
+.nb-btn{min-height:42px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:7px}
+.nb-btn svg{width:17px;height:17px;flex:none;color:var(--skin2)}
+.nb-modal .card{max-width:740px;max-height:85vh;overflow:auto;width:100%}
 .nb-cat{display:grid;gap:8px;margin-top:8px}
 .nb-cat h4{margin:0;font-family:var(--disp);font-size:19px;color:var(--skin2)}
 .nb-rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
-.nb-item{padding:8px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14.5px}
+.nb-item{padding:8px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14.5px;font-variant-numeric:tabular-nums}
 .nb-item b{font-family:var(--disp);font-weight:400;font-size:17px}
-/* 1차(12코인) 참고 배너 in 8코인 재설계 */
-.t1ref{background:var(--coolsoft);border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:14px;display:grid;gap:6px;font-size:15px}
+/* 1차(12코인) 참고 줄 in 8코인 재설계 */
+.t1ref{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 16px;margin-bottom:14px;display:grid;gap:4px;font-size:14.5px}
 .t1ref-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.t1ref .chips{display:flex;flex-wrap:wrap;gap:6px}
-.t1ref .chips span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:13.5px;font-weight:700}
-/* 얼음 벤치 */
-.pot.ice{background:linear-gradient(#1E3548,#10202E)}
-.pot.ice .glow{background:radial-gradient(circle at 50% 65%,rgba(125,211,252,.55),rgba(125,211,252,0) 68%)}
-.pot.ice .water{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,rgba(125,211,252,.55),rgba(2,132,199,.78));border-top:2px solid rgba(224,242,254,.7);transition:height .15s linear}
-.pot.ice .icube{position:absolute;left:50%;bottom:8px;width:68px;height:60px;transform:translateX(-50%);transform-origin:50% 100%;object-fit:contain}
-.bench .subtv{font-size:13px;color:var(--mute);font-weight:700;margin-top:2px}
-.thermo.ice i{background:linear-gradient(0deg,#0284C7,#38BDF8 60%,#BAE6FD)}
-/* Step 4 반대 물체 교차 검증 */
+/* Step 4 얼음 검증 */
 .cross-box{display:grid;gap:16px}
-.cross-pred{display:grid;gap:10px}
+.cross-pred{display:grid;gap:12px}
 .cross-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.cross-opt{padding:14px 16px;border-radius:16px;border:2px solid var(--line);background:var(--card);text-align:left;font-size:16px;font-weight:700;display:grid;gap:4px}
-.cross-opt small{font-weight:400;font-size:13.5px;color:var(--mute)}
+.cross-opt{padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);text-align:left;font-size:16px;font-weight:700;display:grid;gap:4px;transition:border-color .12s,background .12s}
+.cross-opt small{font-weight:400;font-size:13.5px;color:var(--mute);line-height:1.4}
 .cross-opt.on{border-color:var(--hot);background:var(--hotsoft);color:var(--ink)}
 .cross-vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .cross-card{display:grid;gap:10px;align-content:start}
-.cross-card .dir{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;font-size:14px;font-weight:700;width:fit-content}
+.cross-card .dir{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:8px;font-size:13.5px;font-weight:700;width:fit-content}
 .cross-card .dir.out{background:var(--warmsoft);color:var(--warm)}
 .cross-card .dir.in{background:var(--icysoft);color:var(--icy)}
-.cross-card .bigval{font-family:var(--disp);font-size:40px;line-height:1.1}
-.principle{background:var(--goodsoft);border:2px solid var(--good);border-radius:18px;padding:16px 20px;display:grid;gap:6px}
-.principle h3{margin:0;color:var(--good);font-size:24px}
-.principle p{margin:0;font-size:17px}
-.box-switch{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.box-switch button{min-height:40px;padding:0 14px;border-radius:99px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:14.5px}
+.cross-card .bigval{font-family:var(--disp);font-size:40px;line-height:1.1;font-variant-numeric:tabular-nums}
+.principle{padding-top:12px;border-top:1px solid var(--line);display:grid;gap:4px}
+.principle h4{margin:0;font-family:var(--disp);font-weight:400;color:var(--good);font-size:21px}
+.principle p{margin:0;font-size:16.5px}
+.box-switch{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.box-switch button{min-height:38px;padding:0 13px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:14px}
 .box-switch button.on{background:var(--skin);border-color:var(--skin);color:#FFF3E6}
 @media(max-width:960px){.exp-grid{grid-template-columns:1fr}.exp-preview{grid-template-columns:minmax(0,180px) minmax(0,1fr)}}
 @media(max-width:680px){.exp-preview{grid-template-columns:1fr}.cross-opts,.cross-vs{grid-template-columns:1fr}}
@@ -379,7 +350,7 @@ html.gamemode .stage{position:fixed;top:env(safe-area-inset-top,0px);left:env(sa
 .benches{display:grid;gap:10px;align-content:start}
 .bench{display:grid;grid-template-columns:116px minmax(0,1fr) 22px;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 14px}
 .pot{position:relative;width:116px;height:78px;border-radius:12px;overflow:hidden;background:linear-gradient(#4A4340,#2D2826)}
-.pot .glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 72%,rgba(255,140,50,.75),rgba(255,140,50,0) 62%)}
+.pot .glow{position:absolute;inset:0;background:linear-gradient(0deg,rgba(255,140,50,.48),rgba(255,140,50,0) 70%)}
 .pot .stm{position:absolute;left:18%;width:64%;top:-26px}
 .pot .pt{position:absolute;left:4px;bottom:4px;width:108px}
 .bench h4{margin:0;font-size:16px}
@@ -448,7 +419,7 @@ html.gamemode .stage{position:fixed;top:env(safe-area-inset-top,0px);left:env(sa
 
 /* ---------- 실험 조건 & 이중 모드 (군고구마 보온 / 얼음 보냉) ---------- */
 const T0 = 85, TA = 18, DUR = 30, TAU_BARE = 25, BUDGET = 12;
-const BUDGETS = [12, 8];
+const BUDGETS = [12, 12, 8];
 const budgetOf = ti => BUDGETS[ti != null ? ti : S.ti] ?? BUDGET;
 const ICE_TA = 28, ICE_MELT_K = 1.08;
 const MODES = {
@@ -610,53 +581,56 @@ function variantsOf(base, budget, mode){
   return v;
 }
 
-/* ---------- 상태 (저장 기록과 호환) ---------- */
-const KEY = "insul-lab-v3";
+/* ---------- 상태 (단일 입구 · 12코인 1차 → 12코인 2차 → 8코인 → 얼음 검증) ---------- */
+const KEY = "insul-lab-v4";
 const newTrial = () => ({container:null, inner:[], layers:[], lid:null, reasons:{}, why:"", changes:"", desc:"", drawing:null, predict:50, done:false});
-const fresh = mode => ({
-  cls:null, name:"", mode: mode === "ice" ? "ice" : "hot",
-  step:"start", ti:0,
+const fresh = () => ({
+  cls:null, name:"", mode:"hot",
+  step:"start", ti:0, skippedT2:false,
   explored:{hot:{}, ice:{}},
   expCat:"c", expSelected:null, expPred:"",
   expPinned:{c:[], i:[], l:[], lid:[]},
-  trials:[newTrial(), newTrial()],
-  cross:{trialIdx:1, pred:"", done:false},
+  trials:[newTrial(), newTrial(), newTrial()],
+  cross:{trialIdx:2, pred:"", done:false},
   feel:"", started:false
 });
 function normalize(o){
-  const st = Object.assign(fresh(o && o.mode), o || {});
-  if(st.mode !== "ice") st.mode = "hot";
+  const st = Object.assign(fresh(), o || {});
+  st.mode = "hot";
   if(!st.explored || typeof st.explored !== "object") st.explored = {hot:{}, ice:{}};
   ["hot","ice"].forEach(m => { if(!st.explored[m] || typeof st.explored[m] !== "object") st.explored[m] = {}; });
   if(!st.expPinned || typeof st.expPinned !== "object") st.expPinned = {c:[], i:[], l:[], lid:[]};
   ["c","i","l","lid"].forEach(k => { if(!Array.isArray(st.expPinned[k])) st.expPinned[k] = []; });
   if(!["c","i","l","lid"].includes(st.expCat)) st.expCat = "c";
-  if(!st.cross || typeof st.cross !== "object") st.cross = {trialIdx:1, pred:"", done:false};
-  st.trials = [0,1].map(i => {
+  if(!st.cross || typeof st.cross !== "object") st.cross = {trialIdx:2, pred:"", done:false};
+  st.trials = [0,1,2].map(i => {
     const t = Object.assign(newTrial(), (o && o.trials && o.trials[i]) || {});
     ["inner","layers"].forEach(k => { if(!Array.isArray(t[k])) t[k] = []; });
     if(!t.reasons || typeof t.reasons !== "object") t.reasons = {};
     ["changes","desc","why"].forEach(k => { if(typeof t[k] !== "string") t[k] = ""; });
     return t;
   });
+  if(st.ti < 0 || st.ti > 2) st.ti = 0;
   if(st.step === "design") st.step = "mat";
   if(!["start","intro","explore","intro2","mat","run","report1","cross","final","games","game"].includes(st.step)) st.step = "start";
   return st;
 }
+function best12Idx(){
+  const a = S.trials[0], b = S.trials[1];
+  if(b && b.done && b.container){
+    if(!a || !a.done || !a.container) return 1;
+    return finalOf(tauOf(b, "hot"), "hot") >= finalOf(tauOf(a, "hot"), "hot") ? 1 : 0;
+  }
+  return 0;
+}
 let S = fresh(), saved = null;
-try { const raw = localStorage.getItem(KEY) || localStorage.getItem("insul-lab-v2"); if(raw) saved = JSON.parse(raw); } catch(e){}
+try { const raw = localStorage.getItem(KEY) || localStorage.getItem("insul-lab-v3") || localStorage.getItem("insul-lab-v2"); if(raw) saved = JSON.parse(raw); } catch(e){}
 try {
   const t = +localStorage.getItem(KEY + "-auto"); localStorage.removeItem(KEY + "-auto");
   if(saved && t && Date.now() - t < 15000){ S = normalize(saved); saved = null; }
 } catch(e){}
 let saveTimer = null;
 function save(){ clearTimeout(saveTimer); saveTimer = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }, 200); }
-function applyModeTheme(m){
-  const mode = m || S.mode || "hot";
-  document.documentElement.dataset.mode = mode;
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if(meta) meta.content = mode === "ice" ? "#16486B" : "#6B2347";
-}
 
 /* ---------- 도우미 ---------- */
 const $ = s => document.querySelector(s);
@@ -1469,14 +1443,15 @@ function matFeedback(tr, mode){
 const COL = {bare:"#8A8F98", t1:"#E8962A", t2:"#C63A22"};
 const EXP_COLS = ["#D9481F", "#0284C7", "#1C7F50", "#9333EA"];
 function modeCols(mode){
-  return (mode || S.mode) === "ice" ? {bare:"#7E8E9E", t1:"#0EA5E9", t2:"#1D4ED8"} : COL;
+  return (mode || S.mode) === "ice" ? {bare:"#7E8E9E", t1:"#0EA5E9", t2:"#1D4ED8", t8:"#0284C7"} : {bare:"#8A8F98", t1:"#E8962A", t2:"#C63A22", t8:"#1C7F50"};
 }
 function seriesFor(upToTrial, mode){
-  mode = mode || S.mode;
+  mode = mode || "hot";
   const md = getMode(mode), cc = modeCols(mode);
   const s = [{label:md.bareLabel, color:cc.bare, dash:[8,7], tau:TAU_BARE, width:3}];
-  if(upToTrial >= 0 && S.trials[0].container) s.push({label:"1차 (12코인)", color:cc.t1, tau:tauOf(S.trials[0], mode), width: upToTrial>=1 ? 4 : 5});
-  if(upToTrial >= 1 && S.trials[1].container) s.push({label:"2차 (8코인)", color:cc.t2, tau:tauOf(S.trials[1], mode), width:5});
+  if(upToTrial >= 0 && S.trials[0].container) s.push({label:"12코인 1차", color:cc.t1, tau:tauOf(S.trials[0], mode), width: upToTrial===0 ? 5 : 3.5});
+  if(upToTrial >= 1 && S.trials[1].container && (upToTrial === 1 || S.trials[1].done)) s.push({label:"12코인 2차", color:cc.t2, tau:tauOf(S.trials[1], mode), width: upToTrial===1 ? 5 : 4});
+  if(upToTrial >= 2 && S.trials[2].container) s.push({label:"8코인 도전", color:cc.t8, tau:tauOf(S.trials[2], mode), width:5});
   return s;
 }
 let probe = null;
@@ -1559,26 +1534,30 @@ function repaintCharts(){ charts.forEach(c => c.cv.isConnected && paintChart(c.c
 
 /* ---------- 상단 · 하단 막대 ---------- */
 const STEPS = [
-  ["explore",0,"1. 재료 탐구"],
-  ["mat",0,"2. 12코인 설계"],
-  ["run",0,"12코인 실험"],
-  ["report1",0,"1차 결과"],
-  ["mat",1,"3. 8코인 설계"],
-  ["run",1,"8코인 실험"],
-  ["cross",1,"4. 반대 검증"],
-  ["final",1,"최종 보고서"]
+  ["explore", "1. 재료 탐구"],
+  ["t12_1",   "2. 12코인 1차"],
+  ["t12_2",   "3. 12코인 2차"],
+  ["t8",      "4. 8코인 도전"],
+  ["cross",   "5. 얼음 검증"],
+  ["final",   "최종 보고서"]
 ];
-const BRAND_HOT = `<svg viewBox="0 0 34 24" aria-hidden="true"><path d="M2 14 C2 6 12 3 20 4 C28 5 32 9 32 13 C32 19 24 22 16 22 C8 22 2 20 2 14Z" fill="#B0466F"/><path d="M8 11 C13 6 22 6 27 10 C22 12 13 12 8 11Z" fill="#F5B238"/></svg>`;
-const BRAND_ICE = `<svg viewBox="0 0 34 24" aria-hidden="true"><polygon points="17,2 29,7 29,17 17,22 5,17 5,7" fill="#7DD3FC" stroke="#E0F2FE" stroke-width="1.6"/><polyline points="5,7 17,12 29,7" fill="none" stroke="#E0F2FE" stroke-width="1.4"/><line x1="17" y1="12" x2="17" y2="22" stroke="#E0F2FE" stroke-width="1.4"/></svg>`;
+function stepIndex(){
+  if(S.step === "game" || S.step === "games") return STEPS.length;
+  if(S.step === "explore") return 0;
+  if(S.step === "intro2") return 3;
+  if(S.step === "cross") return 4;
+  if(S.step === "final") return 5;
+  if(["mat","run","report1"].includes(S.step)) return S.ti === 0 ? 1 : S.ti === 1 ? 2 : 3;
+  return -1;
+}
+const BRAND = `<svg viewBox="0 0 34 24" aria-hidden="true"><path d="M2 14 C2 6 12 3 20 4 C28 5 32 9 32 13 C32 19 24 22 16 22 C8 22 2 20 2 14Z" fill="#B0466F"/><path d="M8 11 C13 6 22 6 27 10 C22 12 13 12 8 11Z" fill="#F5B238"/></svg>`;
+const NOTEBOOK_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8M8 11h6"/></svg>`;
 function renderTop(){
-  applyModeTheme(S.mode);
-  const el = $("#top"), md = getMode();
-  const st = S.step === "intro2" ? "mat" : S.step;
-  const cur = S.step === "game" || S.step === "games" ? STEPS.length : STEPS.findIndex(s => s[0] === st && (s[0] === "explore" || s[0] === "cross" ? true : s[1] === S.ti));
+  const el = $("#top"), cur = stepIndex();
   const showSteps = !["start","intro"].includes(S.step);
-  el.innerHTML = `<div class="in${showSteps ? " st" : ""}"><div class="brand">${S.mode==="ice"?BRAND_ICE:BRAND_HOT}<span>${md.title}</span></div>
+  el.innerHTML = `<div class="in${showSteps ? " st" : ""}"><div class="brand">${BRAND}<span>군고구마 단열 실험실</span></div>
     ${S.name && S.step !== "start" ? `<span class="who">${esc(S.cls)}반 ${esc(S.name)}</span>` : ""}
-    ${showSteps ? `<ol class="steps">${STEPS.map((s,i) => `<li class="${i<cur?"done":i===cur?"now":""}"><b>${i<cur?"✓":i+1}</b><span>${s[2]}</span></li>`).join("")}</ol>` : ""}
+    ${showSteps ? `<ol class="steps">${STEPS.map((s,i) => `<li class="${i<cur?"done":i===cur?"now":""}"><b>${i<cur?"✓":i+1}</b><span>${s[1]}</span></li>`).join("")}</ol>` : ""}
     ${canFS() ? `<button class="fsbtn" id="fsbtn" type="button"></button>` : ""}</div>`;
   const b = $("#fsbtn");
   if(b){ b.onclick = () => { if(inFS()){ wantFS = false; exitFS(); } else { wantFS = true; enterFS(); } }; fsIcon(); }
@@ -1712,34 +1691,24 @@ function bindHelpers(root, ta, onChange){
   });
 }
 
-/* ---------- 시작 ---------- */
+/* ---------- 시작 (단일 입구) ---------- */
 function viewStart(app){
-  const md = getMode();
   const canResume = saved && saved.name && saved.step && saved.step !== "start";
+  const bt12 = finalEval(bestDevice(12, "hot").tau, "hot").shortText;
   const flow = [
-    ["1단계 · 재료 탐구", "가격 없이 재료 하나씩 비교하며 성질 찾기"],
-    ["2단계 · 12코인 설계", "내 탐구 기록을 보며 단열 장치 만들기"],
-    ["3단계 · 8코인 재설계", "줄어든 예산에서 꼭 남길 재료 판단하기"],
-    ["4단계 · 반대 물체 검증", S.mode==="ice" ? "내 상자에 고구마를 넣어 공통 원리 확인" : "내 상자에 얼음을 넣어 공통 원리 확인"]
+    ["1. 재료 탐구", "가격 없이 재료 하나씩 실험하며 성질 찾기"],
+    ["2. 12코인 설계", `1차·2차로 최고 기록(${bt12})에 도전하기`],
+    ["3. 8코인 재설계", "줄어든 예산에서 꼭 남길 재료 판단하기"],
+    ["4. 얼음 검증 · 제출", "같은 상자에 얼음을 넣어 원리 확인 후 제출"]
   ];
   app.innerHTML = `
   <section class="hero">
     <div>
-      <span class="chip">5학년 과학 · 온도와 열 · 가상 단열 탐구</span>
-      <h1>${S.mode==="ice" ? "얼음을<br><em>30분 동안</em><br>녹지 않게 지켜라!" : "군고구마를<br><em>30분 동안</em><br>따뜻하게 지켜라!"}</h1>
-      <p class="lead">${md.lead}</p>
-      <div class="modepick" role="radiogroup" aria-label="실험 주제 선택">
-        <button type="button" class="mopt ${S.mode==="hot"?"on":""}" data-mode="hot" aria-pressed="${S.mode==="hot"}">
-          <strong>🍠 군고구마 지키기 (보온)</strong>
-          <span>85°C 고구마 · 18°C 교실 · 열이 빠져나가는 것을 막아요</span>
-        </button>
-        <button type="button" class="mopt ${S.mode==="ice"?"on":""}" data-mode="ice" aria-pressed="${S.mode==="ice"}">
-          <strong>🧊 얼음 지키기 (보냉)</strong>
-          <span>0°C 얼음 100% · 28°C 여름 교실 · 열이 들어오는 것을 막아요</span>
-        </button>
-      </div>
-      <div class="conds"><span>${md.startLabel}<b>${md.startVal}</b></span><span>${md.roomLabel}<b>${md.roomVal}</b></span><span>실험 시간<b>${DUR}분</b></span><span>설계 예산<b>12 → 8코인</b></span></div>
-      ${canResume ? `<div class="resume"><span>이 기기에 ${esc(saved.cls)}반 ${esc(saved.name)} (${saved.mode==="ice"?"얼음":"군고구마"}) 기록이 있어요.</span><span class="acts"><button class="btn clr" id="clearSaved" type="button">기록 지우기</button><button class="btn" id="resume" type="button">이어서 하기</button></span></div>` : ""}
+      <p class="hero-meta">5학년 과학 · 온도와 열 · 가상 단열 탐구</p>
+      <h1>군고구마를<br><em>30분 동안</em><br>따뜻하게 지켜라!</h1>
+      <p class="lead">재료 성질을 하나씩 탐구한 뒤, 12코인 → 8코인 단열 상자를 설계하고 얼음으로도 확인해요.</p>
+      <div class="conds"><span>처음 온도<b>${T0}°C</b></span><span>교실 온도<b>${TA}°C</b></span><span>실험 시간<b>${DUR}분</b></span><span>12코인 최고 기록<b>${bt12}</b></span></div>
+      ${canResume ? `<div class="resume"><span>이 기기에 ${esc(saved.cls)}반 ${esc(saved.name)} 학생의 기록이 있어요.</span><span class="acts"><button class="btn clr" id="clearSaved" type="button">기록 지우기</button><button class="btn" id="resume" type="button">이어서 하기</button></span></div>` : ""}
       <form class="login" id="login" autocomplete="off">
         <label>반<input id="cl" inputmode="numeric" maxlength="3" value="${esc(S.cls||"")}"></label>
         <label>이름<input id="nm" maxlength="12" value="${esc(S.name)}"></label>
@@ -1749,24 +1718,18 @@ function viewStart(app){
       </form>
     </div>
     <div class="heropic">
-      <div class="photo">${devImg({container:"styro", inner:[], layers:["bubble"], lid:"lid"}, S.mode==="ice" ? "뽁뽁이로 감싼 스티로폼 상자 속 얼음과 열 이동 방향" : "뽁뽁이로 감싼 스티로폼 상자 속 군고구마와 열 이동 방향", {mode:S.mode, arrows:true})}</div>
+      <div class="photo">${devImg({container:"styro", inner:[], layers:["bubble"], lid:"lid"}, "뽁뽁이로 감싼 스티로폼 상자 속 군고구마와 열 이동 방향", {mode:"hot", arrows:true})}</div>
     </div>
   </section>
   <div class="howband four">${flow.map(([b,s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("")}</div>`;
-  app.querySelectorAll("[data-mode]").forEach(btn => tap(btn, () => {
-    const nm = btn.dataset.mode; if(S.mode === nm) return;
-    S.cls = $("#cl").value.replace(/[^0-9]/g, ""); S.name = $("#nm").value;
-    S.mode = nm; render();
-  }));
   $("#cl").oninput = e => { e.target.value = e.target.value.replace(/[^0-9]/g, ""); };
   $("#login").onsubmit = e => e.preventDefault();
   tap($("#go"), () => {
     const name = $("#nm").value.trim(), cls = $("#cl").value.replace(/[^0-9]/g, "");
     if(!cls){ $("#err").textContent = "몇 반인지 숫자로 써 주세요."; $("#cl").focus(); return; }
     if(!name){ $("#err").textContent = "이름을 써 주세요."; $("#nm").focus(); return; }
-    const chosenMode = S.mode;
     const startFresh = () => {
-      S = fresh(chosenMode); S.cls = cls; S.name = name; saved = null;
+      S = fresh(); S.cls = cls; S.name = name; saved = null;
       try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){}
       go("intro");
     };
@@ -1779,47 +1742,41 @@ function viewStart(app){
   if(canResume){
     tap($("#resume"), () => { S = normalize(saved); saved = null; tab = 0; render(); });
     tap($("#clearSaved"), () => modal("이전 실험 기록을 지울까요?", `${esc(saved.cls)}반 ${esc(saved.name)} 학생의 기록이 이 기기에서 지워져요.`, "취소", "지우기", () => {
-      try{ localStorage.removeItem(KEY); localStorage.removeItem("insul-lab-v2"); }catch(e){}
-      saved = null; S = fresh(S.mode); render();
+      try{ localStorage.removeItem(KEY); localStorage.removeItem("insul-lab-v3"); localStorage.removeItem("insul-lab-v2"); }catch(e){}
+      saved = null; S = fresh(); render();
     }));
   }
 }
 
 /* ---------- 오늘의 활동 ---------- */
 function viewIntro(app){
-  const md = getMode(), opp = getMode(otherMode());
+  const bt12 = finalEval(bestDevice(12, "hot").tau, "hot").shortText;
+  const bt8 = finalEval(bestDevice(8, "hot").tau, "hot").shortText;
   app.innerHTML = `
-  <div class="ttl"><span class="tag">${md.short} · ${md.badge}</span><h2>오늘의 활동</h2></div>
-  <p class="mission">${md.itemFull}을 30분 동안 ${md.goalVerb}</p>
+  <div class="ttl"><h2>오늘의 활동</h2></div>
+  <p class="mission">갓 구운 군고구마를 30분 동안 따뜻하게 지켜라!</p>
   <div class="plan">
-    <div class="card"><h3><span class="tag">1~2단계</span>탐구와 12코인 설계</h3>
+    <div class="card"><h3><span class="tag">1~2단계</span>재료 탐구와 12코인 도전</h3>
       <ol style="--start:0">
-        <li><b>재료 탐구실</b>에서 가격을 보지 않고 통·안쪽·바깥·뚜껑 재료를 하나씩 실험해 봐요.</li>
-        <li>내 탐구 기록을 참고해 <b>12코인</b>으로 첫 번째 단열 장치를 설계하고 관찰해요.</li>
+        <li><b>재료 탐구실</b>에서 가격을 보지 않고 통·안쪽·바깥·뚜껑 재료를 하나씩 비교해요.</li>
+        <li><b>12코인</b>으로 1차·2차 설계를 하며 최고 기록(<b>${bt12}</b>)에 도전해요. 1차에서 달성하면 바로 8코인으로 넘어가요.</li>
       </ol></div>
-    <div class="card"><h3><span class="tag" style="background:var(--hot)">3~4단계</span>8코인 재설계와 반대 검증</h3>
+    <div class="card"><h3><span class="tag" style="background:var(--hot)">3~4단계</span>8코인 재설계와 얼음 검증</h3>
       <ol style="--start:2">
-        <li>코인이 <b>8개</b>로 줄어요! 무엇을 남기고 무엇을 바꿀지 판단해 다시 설계해요.</li>
-        <li>완성한 상자에 <b>${opp.itemFull}</b>을 넣으면 어떻게 될지 예측하고 확인한 뒤 보고서를 저장해요.</li>
+        <li>코인이 <b>8개</b>로 줄어요. 무엇을 남기고 바꿀지 판단해 8코인 최고 기록(<b>${bt8}</b>)에 도전해요.</li>
+        <li>완성한 상자에 <b>얼음</b>을 넣으면 어떻게 될지 확인하고 보고서를 선생님 갤러리에 제출해요.</li>
       </ol></div>
-  </div>
-  <div class="rules">
-    <span class="chip">1단계: 가격 비공개 · 공정한 하나씩 비교</span>
-    <span class="chip">2단계: 12코인 설계</span>
-    <span class="chip">3단계: 8코인 재설계</span>
-    <span class="chip">4단계: ${opp.short} 교차 검증</span>
   </div>`;
   setBar(`<button class="btn sec" id="back">처음 화면</button>`, `<button class="btn" id="next">1단계 · 재료 탐구하러 가기 →</button>`);
   tap($("#back"), () => go("start"));
   tap($("#next"), () => go("explore", 0));
 }
 
-/* ---------- Step 1: 재료 탐구실 (가격 비공개 · 카테고리별 하나씩 비교 · 내 탐구 도감) ---------- */
-function exploreCats(mode){
-  const md = getMode(mode);
+/* ---------- Step 1: 재료 탐구실 (가격 비공개 · 4개 영역 하나씩 비교 · 내 탐구 도감) ---------- */
+function exploreCats(){
   return [
-    {key:"c", label:"통 비교", items:CONTAINERS, locked:"뚜껑 덮기 · 감싸기 없음", baseName:md.bareLabel, baseCfg:null},
-    {key:"i", label:`${md.item} 감싸기`, items:INNERS, locked:"종이 상자 + 뚜껑 덮기 · 겉 감싸기 없음", baseName:"기준(종이상자+뚜껑)", baseCfg:{container:"paper", inner:[], layers:[], lid:"lid"}},
+    {key:"c", label:"통 비교", items:CONTAINERS, locked:"뚜껑 덮기 · 감싸기 없음", baseName:"그냥 둔 고구마", baseCfg:null},
+    {key:"i", label:"고구마 감싸기", items:INNERS, locked:"종이 상자 + 뚜껑 덮기 · 겉 감싸기 없음", baseName:"기준(종이상자+뚜껑)", baseCfg:{container:"paper", inner:[], layers:[], lid:"lid"}},
     {key:"l", label:"바깥 감싸기", items:LAYERS, locked:"종이 상자 + 뚜껑 덮기 · 속 감싸기 없음", baseName:"기준(종이상자+뚜껑)", baseCfg:{container:"paper", inner:[], layers:[], lid:"lid"}},
     {key:"lid", label:"뚜껑 비교", items:LIDS, locked:"스티로폼 상자 · 감싸기 없음", baseName:"기준(뚜껑 없음)", baseCfg:{container:"styro", inner:[], layers:[], lid:"none"}}
   ];
@@ -1830,26 +1787,25 @@ function exploreCfg(catKey, id){
   if(catKey === "l") return {container:"paper", inner:[], layers:[id], lid:"lid"};
   return {container:"styro", inner:[], layers:[], lid:id};
 }
-function exploreBaseTau(catKey, mode){
-  const cat = exploreCats(mode).find(c => c.key === catKey);
-  return cat && cat.baseCfg ? tauOf(cat.baseCfg, mode) : TAU_BARE;
+function exploreBaseTau(catKey){
+  const cat = exploreCats().find(c => c.key === catKey);
+  return cat && cat.baseCfg ? tauOf(cat.baseCfg, "hot") : TAU_BARE;
 }
-function formatDelta(d, mode){
+function formatDelta(d){
   const r = Math.round(d*10)/10;
-  const u = mode === "ice" ? "%p" : "°C";
-  if(Math.abs(r) < 0.05) return `기준과 같음`;
-  return (r > 0 ? "+" : "") + fmt(r) + u;
+  if(Math.abs(r) < 0.05) return "기준과 같음";
+  return (r > 0 ? "+" : "") + fmt(r) + "°C";
 }
-function exploredMap(mode){ return (S.explored && S.explored[mode || S.mode]) || {}; }
-function exploredCount(mode){ return Object.keys(exploredMap(mode)).length; }
+function exploredMap(){ return (S.explored && S.explored.hot) || {}; }
+function exploredCount(){ return Object.keys(exploredMap()).length; }
 const TOTAL_MATS = CONTAINERS.length + INNERS.length + LAYERS.length + LIDS.length;
 function exploreBadgeHTML(catKey, id){
   const rec = exploredMap()[catKey + ":" + id];
-  if(!rec) return `<span class="ebadge untested">미탐구 · ?</span>`;
+  if(!rec) return "";
   return `<span class="ebadge tested ${rec.delta < -0.05 ? "neg" : ""}">탐구 ${rec.shortText} (${rec.deltaText})</span>`;
 }
 function openNotebookModal(fromMat){
-  const md = getMode(), map = exploredMap(), cats = exploreCats();
+  const map = exploredMap(), cats = exploreCats();
   const body = cats.map(cat => {
     const done = cat.items.filter(m => map[cat.key+":"+m.id]).map(m => ({m, r:map[cat.key+":"+m.id]})).sort((a,b) => b.r.val - a.r.val);
     return `<div class="nb-cat"><h4>${cat.label} (${done.length}/${cat.items.length})</h4>
@@ -1858,8 +1814,8 @@ function openNotebookModal(fromMat){
   }).join("");
   $("#modal").innerHTML = `<div class="modal nb-modal" role="dialog" aria-modal="true"><div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-      <h3 style="margin:0">📓 내 탐구 도감 · ${md.short} (${exploredCount()}/${TOTAL_MATS})</h3>
-      <span class="sub">1단계에서 직접 실험해 본 결과예요</span>
+      <h3 style="margin:0">내 탐구 도감 (${exploredCount()}/${TOTAL_MATS})</h3>
+      <span class="sub">1단계에서 직접 실험해 본 30분 뒤 온도예요</span>
     </div>
     ${body}
     <div class="row">
@@ -1871,28 +1827,24 @@ function openNotebookModal(fromMat){
 }
 
 function viewExplore(app){
-  const md = getMode(), cats = exploreCats(), map = exploredMap();
+  const cats = exploreCats(), map = exploredMap();
   const cat = cats.find(c => c.key === S.expCat) || cats[0];
   if(!S.expSelected || !cat.items.some(m => m.id === S.expSelected)) S.expSelected = cat.items[0].id;
   const selId = S.expSelected, selItem = byId[selId], cfg = exploreCfg(cat.key, selId);
   const recKey = cat.key + ":" + selId, curRec = map[recKey];
-  const baseTau = exploreBaseTau(cat.key, S.mode), baseEv = finalEval(baseTau, S.mode);
+  const baseTau = exploreBaseTau(cat.key), baseEv = finalEval(baseTau, "hot");
   const pinned = (S.expPinned[cat.key] || []).filter(id => map[cat.key + ":" + id]);
   S.expPinned[cat.key] = pinned;
 
   const testedInCat = cat.items.filter(m => map[cat.key+":"+m.id]).map(m => ({m, r:map[cat.key+":"+m.id]})).sort((a,b) => b.r.val - a.r.val);
-  const predOpts = [
-    ["better", "기준보다 잘 막을 것 같다"],
-    ["same", "기준과 비슷할 것 같다"],
-    ["worse", "오히려 약할 것 같다"]
-  ];
+  const predOpts = [["better", "더 잘 막음"], ["same", "비슷함"], ["worse", "더 약함"]];
 
   const makeSeries = (includeId) => {
-    const s = [{label:cat.baseName, color:modeCols().bare, dash:[8,7], tau:baseTau, width:3}];
+    const s = [{label:cat.baseName, color:modeCols("hot").bare, dash:[8,7], tau:baseTau, width:3}];
     const ids = [...pinned];
     if(includeId && !ids.includes(includeId)) ids.push(includeId);
     ids.slice(-4).forEach((id, idx) => {
-      s.push({label:byId[id].name, color:EXP_COLS[idx % EXP_COLS.length], tau:tauOf(exploreCfg(cat.key, id), S.mode), width: id === includeId ? 5 : 3.5});
+      s.push({label:byId[id].name, color:EXP_COLS[idx % EXP_COLS.length], tau:tauOf(exploreCfg(cat.key, id), "hot"), width: id === includeId ? 5 : 3.5});
     });
     return s;
   };
@@ -1901,26 +1853,23 @@ function viewExplore(app){
   app.innerHTML = `
   <div class="exp-head">
     <div class="ttl"><span class="tag">1단계</span><h2>재료 탐구실 · 가격 없이 하나씩 비교</h2></div>
-    <div class="exp-stats">
-      <span class="chip">탐구 완료 ${exploredCount()} / ${TOTAL_MATS}</span>
-      <button class="nb-btn" id="openNb" type="button">📓 내 탐구 도감</button>
-    </div>
+    <button class="nb-btn" id="openNb" type="button">${NOTEBOOK_ICON}<span>내 탐구 도감 (${exploredCount()}/${TOTAL_MATS})</span></button>
   </div>
   <div class="exp-grid">
     <section class="exp-stage">
       <div class="card" style="display:grid;gap:12px">
-        <div class="exp-fair"><b>공정한 실험 약속</b> <span>고정 조건: ${cat.locked} · 지금은 <b>${cat.label}</b> 재료 1개만 바꿔요!</span></div>
+        <div class="exp-fair"><b>공정한 실험</b> · 고정 조건: ${cat.locked} · 지금은 <b>${cat.label}</b> 재료 1개만 바꿔요.</div>
         <div class="exp-preview">
-          <div class="photo">${devImg(cfg, `${selItem.name} 단독 실험 단면`, {mode:S.mode, arrows:true})}</div>
+          <div class="photo">${devImg(cfg, `${selItem.name} 단독 실험 단면`, {mode:"hot", arrows:true})}</div>
           <div class="exp-act">
             <h3>${esc(selItem.name)}</h3>
             <p class="ds">${esc(selItem.desc)}</p>
             <div>
-              <div class="sub" style="margin-bottom:6px;font-weight:700">실험 전 간단 예상 (선택)</div>
+              <div class="sub" style="margin-bottom:6px;font-weight:700">실험 전 예상 (선택)</div>
               <div class="pred-pills">${predOpts.map(([k,t]) => `<button type="button" class="pred-pill ${S.expPred===k?"on":""}" data-ep="${k}">${t}</button>`).join("")}</div>
             </div>
             <div class="exp-runrow">
-              <button class="btn" id="expRun" type="button">${curRec ? "다시 실험 보기 ▶" : "이 재료 30분 실험하기 ▶"}</button>
+              <button class="btn" id="expRun" type="button">${curRec ? "다시 실험 보기 ▶" : "30분 실험하기 ▶"}</button>
               <span class="sub">${cat.baseName}: <b>${baseEv.shortText}</b></span>
             </div>
           </div>
@@ -1930,13 +1879,13 @@ function viewExplore(app){
       <div class="card" style="display:grid;gap:10px;padding:16px">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
           <h3 style="margin:0;font-size:21px">겹침 비교 그래프 (${cat.label})</h3>
-          <span class="sub">최대 4개 재료를 동시에 겹쳐 볼 수 있어요</span>
+          <span class="sub">최대 4개까지 동시에 비교</span>
         </div>
         <div class="chart"><canvas id="expChart" role="img" aria-label="재료별 비교 그래프"></canvas></div>
-        ${testedInCat.length ? `<div class="exp-pins"><span class="sub">그래프 표시:</span>${testedInCat.map(({m}, idx) => {
+        ${testedInCat.length ? `<div class="exp-pins"><span class="sub">표시 재료:</span>${testedInCat.map(({m}) => {
           const on = pinned.includes(m.id), col = EXP_COLS[Math.max(0, pinned.indexOf(m.id)) % EXP_COLS.length];
           return `<button type="button" class="pinchip ${on?"on":""}" data-pin="${m.id}" style="${on?`color:${col}`:""}">${on?`<i style="background:${col}"></i>`:""}${esc(m.name)}</button>`;
-        }).join("")}</div>` : `<p class="sub" style="margin:0">오른쪽에서 재료를 고르고 <b>실험하기</b>를 누르면 결과가 여기에 쌓여요.</p>`}
+        }).join("")}</div>` : `<p class="sub" style="margin:0">오른쪽에서 재료를 고르고 <b>30분 실험하기</b>를 누르면 결과가 여기에 쌓여요.</p>`}
       </div>
       ${testedInCat.length ? `<div class="card" style="padding:16px">
         <h3 style="margin:0 0 8px;font-size:20px">${cat.label} 탐구 기록표 (${testedInCat.length}/${cat.items.length})</h3>
@@ -1947,10 +1896,10 @@ function viewExplore(app){
     </section>
     <section class="exp-pick">
       <div class="tabs" role="tablist">
-        ${cats.map((c, i) => `<button role="tab" type="button" data-ecat="${c.key}" aria-selected="${c.key===cat.key}" class="${c.key===cat.key?"cur":""} ${countBy(c.key)>0?"ok":""}"><b>${countBy(c.key)}</b>${c.label}</button>`).join("")}
+        ${cats.map(c => `<button role="tab" type="button" data-ecat="${c.key}" aria-selected="${c.key===cat.key}" class="${c.key===cat.key?"cur":""} ${countBy(c.key)>0?"ok":""}"><b>${countBy(c.key)}</b>${c.label}</button>`).join("")}
       </div>
       <div class="card">
-        <div class="phead"><h3>${cat.label}</h3><span class="sub">가격은 비밀! 하나씩 눌러서 실험해 보세요.</span></div>
+        <div class="phead"><h3>${cat.label}</h3><span class="sub">가격은 비밀이에요. 하나씩 눌러서 실험해 보세요.</span></div>
         <div class="mgrid">
           ${cat.items.map(m => {
             const on = m.id === selId, rec = map[cat.key + ":" + m.id];
@@ -1959,7 +1908,7 @@ function viewExplore(app){
               <span class="sw">${imgTag(cardSrc(imgK, m.id, cat.key==="lid" ? "styro" : ""), m.name)}</span>
               <span class="nm">${esc(m.name)}</span>
               <span class="ds">${esc(m.desc)}</span>
-              <span class="ct">${rec ? `<span class="ebadge tested ${rec.delta<-0.05?"neg":""}">${rec.shortText} (${rec.deltaText})</span>` : `<span class="ebadge untested">눌러서 탐구</span>`}</span>
+              <span class="ebwrap">${rec ? `<span class="ebadge tested ${rec.delta<-0.05?"neg":""}">${rec.shortText} (${rec.deltaText})</span>` : ""}</span>
             </button>`;
           }).join("")}
         </div>
@@ -1967,14 +1916,12 @@ function viewExplore(app){
     </section>
   </div>`;
 
-  const returnToT2 = S.trials[0].done && S.ti === 1;
-  setBar(
-    `<button class="btn sec" id="back">← 오늘의 활동</button>`,
-    `<button class="btn" id="next">${returnToT2 ? "8코인 설계로 돌아가기 →" : "2단계 · 12코인 설계하러 가기 →"}</button>`
-  );
+  const returnToDesign = S.trials[S.ti] && (S.trials[S.ti].container || S.ti > 0);
+  const nextLbl = returnToDesign ? (S.ti === 2 ? "8코인 설계로 돌아가기 →" : `12코인 ${S.ti+1}차 설계로 돌아가기 →`) : "2단계 · 12코인 설계하러 가기 →";
+  setBar(`<button class="btn sec" id="back">← 오늘의 활동</button>`, `<button class="btn" id="next">${nextLbl}</button>`);
 
   const chSeries = makeSeries(curRec ? selId : null);
-  const ch = addChart($("#expChart"), chSeries, DUR, S.mode);
+  const ch = addChart($("#expChart"), chSeries, DUR, "hot");
 
   tap($("#openNb"), () => openNotebookModal(false));
   app.querySelectorAll("[data-ecat]").forEach(b => tap(b, () => {
@@ -1996,29 +1943,26 @@ function viewExplore(app){
 
   tap($("#expRun"), () => {
     stopRun();
-    const tau = tauOf(cfg, S.mode), ev = finalEval(tau, S.mode);
+    const tau = tauOf(cfg, "hot"), ev = finalEval(tau, "hot");
     const delta = Math.round((ev.val - baseEv.val) * 10) / 10;
-    const dText = formatDelta(delta, S.mode);
-    // 도감 저장 & 핀 추가
-    S.explored[S.mode][recKey] = {val: Math.round(ev.val*10)/10, delta, text: ev.text, shortText: ev.shortText, deltaText: dText, pred: S.expPred || ""};
+    const dText = formatDelta(delta);
+    S.explored.hot[recKey] = {val: Math.round(ev.val*10)/10, delta, text: ev.text, shortText: ev.shortText, deltaText: dText, pred: S.expPred || ""};
     const arr = S.expPinned[cat.key];
     if(!arr.includes(selId)){ if(arr.length >= 4) arr.shift(); arr.push(selId); }
     save();
-    const runSeries = makeSeries(selId);
-    ch.series = runSeries;
+    ch.series = makeSeries(selId);
     const btn = $("#expRun"); btn.disabled = true; btn.textContent = "30분 실험 중…";
-    const t0 = performance.now(), durMs = reduceMotion() ? 1 : 1200;
+    const t0 = performance.now(), durMs = reduceMotion() ? 1 : 1100;
     const stepAnim = now => {
-      const p = Math.min(1, (now - t0) / durMs);
-      const m = p * DUR;
-      ch.upto = m; paintChart(ch.cv, ch.series, m, S.mode);
+      const p = Math.min(1, (now - t0) / durMs), m = p * DUR;
+      ch.upto = m; paintChart(ch.cv, ch.series, m, "hot");
       if(p < 1){ raf = requestAnimationFrame(stepAnim); }
       else {
         raf = null;
         let predTxt = "";
         if(S.expPred){
           const actual = delta > 1.5 ? "better" : delta < -1.5 ? "worse" : "same";
-          predTxt = S.expPred === actual ? " · 예상 적중!" : " · 예상과 달라요! 왜 그럴까요?";
+          predTxt = S.expPred === actual ? " · 예상 적중!" : " · 예상과 달라요! 까닭을 생각해 봐요.";
         }
         viewExplore(app);
         const msg = $("#expMsg");
@@ -2031,94 +1975,97 @@ function viewExplore(app){
 
   tap($("#back"), () => go("intro"));
   tap($("#next"), () => {
-    if(returnToT2){ go("mat", 1); return; }
+    if(returnToDesign){ go("mat", S.ti); return; }
     const cnt = exploredCount();
     if(cnt < 3){
-      modal("재료를 조금 더 탐구해 볼까요?", `지금까지 <b>${cnt}개</b> 재료를 탐구했어요. 여러 재료를 하나씩 비교해 두면 12코인·8코인 설계에서 내 기록을 바로 보며 고를 수 있어요.`, "더 탐구하기", "바로 12코인 설계 가기", () => go("mat", 0));
+      modal("재료를 조금 더 탐구해 볼까요?", `지금까지 <b>${cnt}개</b> 재료를 탐구했어요. 여러 재료를 비교해 두면 12코인·8코인 설계에서 내 측정 온도를 바로 보며 고를 수 있어요.`, "더 탐구하기", "바로 12코인 설계 가기", () => go("mat", 0));
       return;
     }
     go("mat", 0);
   });
 }
 
-/* ---------- 3단계(8코인) 재설계 준비 ---------- */
+/* ---------- 8코인 도전 준비 ---------- */
 function viewIntro2(app){
-  const md = getMode(), cc = modeCols(), t1 = S.trials[0];
-  const f1 = finalEval(tauOf(t1, S.mode), S.mode), st1 = starsOf(f1.val, BUDGETS[0], S.mode);
-  const bad = heatNotes(t1, S.mode).concat(matFeedback(t1, S.mode)).filter(n => !n.ok);
-  const best8 = bestDevice(BUDGETS[1], S.mode), bt8 = finalEval(best8.tau, S.mode);
+  const cc = modeCols("hot"), b12 = S.trials[best12Idx()];
+  const f12 = finalEval(tauOf(b12, "hot"), "hot"), st12 = starsOf(f12.val, 12, "hot");
+  const best8 = bestDevice(8, "hot"), bt8 = finalEval(best8.tau, "hot");
   app.innerHTML = `
-  <div class="ttl"><span class="tag" style="background:var(--hot)">3단계</span><h2>긴급 미션 · 8코인으로 재설계하기</h2></div>
+  <div class="ttl"><span class="tag" style="background:var(--hot)">4단계</span><h2>예산 축소 미션 · 8코인으로 재설계하기</h2></div>
   <div class="big three">
-    <div class="tile"><span class="k" style="color:${cc.t1}">1차 장치 (12코인)</span><span class="v" style="color:${cc.t1}">${f1.shortText}</span><span class="stars">${starStr(st1)}</span><span class="s">코인 ${costOf(t1)}개 사용 · ${TITLES[st1]}</span></div>
-    <div class="tile"><span class="k">새로 주어진 예산</span><span class="v" style="color:var(--hot)">8코인</span><span class="s">1차보다 4코인 줄었어요!</span></div>
-    <div class="tile"><span class="k">8코인 최고 기록</span><span class="v">${bt8.shortText}</span><span class="s">코인을 아껴도 좋은 성능을 낼 수 있어요</span></div>
+    <div class="tile"><span class="k" style="color:${cc.t1}">내 12코인 최고 기록</span><span class="v" style="color:${cc.t1}">${f12.shortText}</span><span class="stars">${starStr(st12)}</span><span class="s">코인 ${costOf(b12)}개 사용</span></div>
+    <div class="tile"><span class="k">새로 주어진 예산</span><span class="v" style="color:var(--hot)">8코인</span><span class="s">12코인보다 4코인 줄었어요</span></div>
+    <div class="tile"><span class="k">8코인 최고 기록 (목표)</span><span class="v" style="color:var(--good)">${bt8.shortText}</span><span class="s">코인을 아껴도 높은 온도를 지킬 수 있어요</span></div>
   </div>
-  <div class="card" style="display:grid;gap:14px">
-    <h3 style="margin:0">이번에는 여러 재료를 자유롭게 바꿔도 괜찮아요!</h3>
-    <p style="margin:0;font-size:18px">1단계 <b>내 탐구 도감</b>과 1차(12코인) 결과를 보고, <b>꼭 남겨야 할 재료</b>와 <b>과감하게 빼거나 바꿀 재료</b>를 스스로 판단해 보세요.</p>
-    ${bad.length ? `<div class="prev1"><b>1차 장치에서 아쉬웠던 점</b><ul class="notes">${bad.map(n => `<li class="no"><i>!</i><span>${n.t}</span></li>`).join("")}</ul></div>` : ""}
-    <div class="callout"><b>발표 힌트:</b> 실험이 끝나면 “우리는 ___을 남기고 ___을 바꿨어요. 코인 ___개를 아꼈고 결과는 ___ 차이 났어요.”라고 설명해 봐요.</div>
+  <div class="card" style="display:grid;gap:12px">
+    <h3 style="margin:0">이번에는 여러 재료를 자유롭게 바꿔도 괜찮아요</h3>
+    <p style="margin:0;font-size:17.5px">1단계 <b>내 탐구 도감</b>과 12코인 결과를 참고해, <b>꼭 남겨야 할 재료</b>와 <b>과감하게 바꿀 재료</b>를 스스로 결정해 보세요.</p>
+    <p class="sub" style="margin:0;padding-top:10px;border-top:1px solid var(--line)">발표 힌트: “우리는 ___을 남기고 ___을 바꿨어요. 코인 ___개를 아꼈고 30분 뒤 온도는 ___°C 차이 났어요.”</p>
   </div>`;
-  setBar(`<button class="btn sec" id="back">1차 결과 보기</button>`, `<button class="btn" id="next">8코인 재료 고르기 →</button>`);
-  tap($("#back"), () => go("report1", 0));
-  tap($("#next"), () => go("mat", 1));
+  setBar(`<button class="btn sec" id="back">이전 결과 보기</button>`, `<button class="btn" id="next">8코인 재료 고르기 →</button>`);
+  tap($("#back"), () => go("report1", best12Idx()));
+  tap($("#next"), () => {
+    if(!S.trials[2].started){ S.trials[2] = newTrial(); S.trials[2].predict = b12.predict; S.trials[2].started = true; }
+    go("mat", 2);
+  });
 }
 
-/* ---------- 재료 고르기 (2단계 12코인 / 3단계 8코인 + 탐구 도감 연동) ---------- */
-function writeKey(){ return S.ti === 1 ? "changes" : "why"; }
+/* ---------- 재료 고르기 (12코인 1차 · 12코인 2차 · 8코인 도전) ---------- */
+function writeKey(){ return S.ti === 0 ? "why" : "changes"; }
 function tabInfo(tr){
-  const md = getMode(), wk = writeKey(), wn = nchar(tr[wk]);
+  const wk = writeKey(), wn = nchar(tr[wk]);
   return [
     {t:"통", need:true, ok:!!tr.container, sum: tr.container ? byId[tr.container].name : "꼭 골라요"},
-    {t:`${md.item} 감싸기`, ok:tr.inner.length>0, opt:true, sum: tr.inner.length ? tr.inner.map(id => byId[id].name).join(", ") : "안 감싸도 돼요"},
+    {t:"고구마 감싸기", ok:tr.inner.length>0, opt:true, sum: tr.inner.length ? tr.inner.map(id => byId[id].name).join(", ") : "안 감싸도 돼요"},
     {t:"통 감싸기", ok:tr.layers.length>0, opt:true, sum: tr.layers.length ? tr.layers.map(id => byId[id].name).join(", ") : "안 감싸도 돼요"},
     {t:"뚜껑", need:true, ok:!!tr.lid, sum: tr.lid ? byId[tr.lid].name : "꼭 골라요"},
-    {t: S.ti === 1 ? "남긴 것·바뀐 점" : "까닭 쓰기", need:true, ok: wn >= MINCH, sum: wn ? `${wn}자 썼어요` : "꼭 써요"}
+    {t: S.ti === 0 ? "까닭 쓰기" : S.ti === 1 ? "바뀐 점 쓰기" : "남긴 것·바뀐 점", need:true, ok: wn >= MINCH, sum: wn ? `${wn}자 썼어요` : "꼭 써요"}
   ];
 }
 function cardHTML(k, m, sel, block, extra){
+  const eb = exploreBadgeHTML(k, m.id);
   return `<button class="mc ${sel?"on":""} ${block&&!sel?"off":""}" data-k="${k}" data-id="${m.id}" aria-pressed="${sel}">
     <span class="sw">${imgTag(cardSrc(k, m.id, k==="lid" ? (trial().container || "styro") : ""), m.name)}</span>${extra||""}
     <span class="nm">${m.name}</span><span class="ds">${m.desc}</span>
-    <span class="ebwrap">${exploreBadgeHTML(k, m.id)}</span>
+    ${eb ? `<span class="ebwrap">${eb}</span>` : ""}
     <span class="ct">${m.cost ? coinDots(m.cost)+" "+m.cost+"코인" : "무료"}${block&&!sel ? ` <span class="why">· ${block}</span>` : ""}</span></button>`;
 }
-function t1RefHTML(t1, t2){
-  const f1 = finalEval(tauOf(t1, S.mode), S.mode);
-  const parts1 = [t1.container, ...(t1.inner||[]), ...(t1.layers||[]), t1.lid].filter(Boolean);
-  const parts2 = [t2.container, ...(t2.inner||[]), ...(t2.layers||[]), t2.lid].filter(Boolean);
+function refStripHTML(refTr, curTr, label){
+  const fRef = finalEval(tauOf(refTr, "hot"), "hot");
+  const parts1 = [refTr.container, ...(refTr.inner||[]), ...(refTr.layers||[]), refTr.lid].filter(Boolean);
+  const parts2 = [curTr.container, ...(curTr.inner||[]), ...(curTr.layers||[]), curTr.lid].filter(Boolean);
   const kept = parts1.filter(id => parts2.includes(id));
   const dropped = parts1.filter(id => !parts2.includes(id));
   const added = parts2.filter(id => !parts1.includes(id));
-  const savedC = costOf(t1) - costOf(t2);
+  const savedC = costOf(refTr) - costOf(curTr);
+  const matNames = parts1.map(id => byId[id].name).join(" · ");
   return `<div class="t1ref" id="compareNote" role="status">
     <div class="t1ref-top">
-      <b>1차(12코인) 참고 · ${f1.shortText} (${costOf(t1)}코인)</b>
-      <span>${t2.container ? `지금 ${costOf(t2)}코인 사용 (${savedC>=0?`1차보다 ${savedC}코인 절약`:`${-savedC}코인 더 사용`})` : "자유롭게 재설계해 보세요"}</span>
+      <span><b>${label} ${fRef.shortText}</b> (${costOf(refTr)}코인) — ${esc(matNames)}</span>
+      <span class="sub">${curTr.container ? (S.ti===2 ? `지금 ${costOf(curTr)}코인 (${savedC>=0?`${savedC}코인 절약`:`${-savedC}코인 추가`})` : `바뀐 재료 ${dropped.length+added.length}개`) : ""}</span>
     </div>
-    <div class="chips">${parts1.map(id => `<span>${esc(byId[id].name)} (${byId[id].cost})</span>`).join("")}</div>
-    ${t2.container ? `<div class="sub">남김: <b>${kept.length ? kept.map(id=>byId[id].name).join(", ") : "없음"}</b> · 뺌: <b>${dropped.length ? dropped.map(id=>byId[id].name).join(", ") : "없음"}</b> · 새로 고름: <b>${added.length ? added.map(id=>byId[id].name).join(", ") : "없음"}</b></div>` : ""}
+    ${curTr.container && (dropped.length || added.length) ? `<div class="sub">남김: <b>${kept.length ? kept.map(id=>byId[id].name).join(", ") : "없음"}</b> · 뺌: <b>${dropped.length ? dropped.map(id=>byId[id].name).join(", ") : "없음"}</b> · 추가: <b>${added.length ? added.map(id=>byId[id].name).join(", ") : "없음"}</b></div>` : ""}
   </div>`;
 }
 function viewMat(app){
-  const md = getMode(), tr = trial(), B = budgetOf(S.ti);
-  const used = costOf(tr), left = B - used;
+  const tr = trial(), B = budgetOf(S.ti), used = costOf(tr), left = B - used;
   const info = tabInfo(tr);
-  const t1 = S.trials[0];
+  const bestGoal = finalEval(bestDevice(B, "hot").tau, "hot").shortText;
+  const refTr = S.ti === 1 ? S.trials[0] : S.ti === 2 ? S.trials[best12Idx()] : null;
+  const refLabel = S.ti === 1 ? "1차(12코인)" : "12코인 최고";
   let panel = "";
   if(tab === 0){
     const oc = tr.container ? byId[tr.container].cost : 0;
-    panel = `<div class="phead"><h3>${md.item}을 담을 통</h3><span class="sub">1개만 골라요 · 1단계에서 실험한 재료는 결과가 표시돼요</span></div>
+    panel = `<div class="phead"><h3>고구마를 담을 통</h3><span class="sub">1개만 골라요 · 1단계에서 탐구한 재료는 측정 온도가 함께 표시돼요</span></div>
       <div class="mgrid">${CONTAINERS.map(m => cardHTML("c", m, tr.container===m.id, m.cost-oc > left ? "코인 부족" : "")).join("")}</div>`;
   } else if(tab === 1){
-    panel = `<div class="phead"><h3>${md.item}을 감쌀 재료</h3><span class="sub">최대 ${MAXINNER}개 · 다시 누르면 빠져요 · 안 골라도 돼요</span></div>
+    panel = `<div class="phead"><h3>고구마를 감쌀 재료</h3><span class="sub">최대 ${MAXINNER}개 · 다시 누르면 빠져요 · 안 골라도 돼요</span></div>
       <div class="mgrid">${INNERS.map(m => { const on = tr.inner.includes(m.id);
         const b = tr.inner.length >= MAXINNER ? `${MAXINNER}개 다 골랐어요` : m.cost > left ? "코인 부족" : "";
         return cardHTML("i", m, on, b, on ? `<span class="ord">${tr.inner.indexOf(m.id)+1}번째</span>` : ""); }).join("")}</div>
-      <div class="order">${tr.inner.length ? `감싸는 순서: ${md.item} → ` + tr.inner.map(id => byId[id].name).join(" → ") : `${md.item}을 감싸지 않아도 괜찮아요.`}</div>`;
+      <div class="order">${tr.inner.length ? "감싸는 순서: 고구마 → " + tr.inner.map(id => byId[id].name).join(" → ") : "고구마를 감싸지 않아도 괜찮아요."}</div>`;
   } else if(tab === 2){
-    panel = `<div class="phead"><h3>통을 감쌀 재료</h3><span class="sub">최대 ${MAXLAYERS}겹 · 그림은 고른 순서, 이 모형의 결과는 순서와 무관해요</span></div>
+    panel = `<div class="phead"><h3>통을 감쌀 재료</h3><span class="sub">최대 ${MAXLAYERS}겹 · 그림은 고른 순서, 이 모형의 온도는 순서와 무관해요</span></div>
       <div class="mgrid">${LAYERS.map(m => { const on = tr.layers.includes(m.id);
         const b = tr.layers.length >= MAXLAYERS ? `${MAXLAYERS}겹 다 골랐어요` : m.cost > left ? "코인 부족" : "";
         return cardHTML("l", m, on, b, on ? `<span class="ord">${tr.layers.indexOf(m.id)+1}겹째</span>` : ""); }).join("")}</div>
@@ -2128,29 +2075,39 @@ function viewMat(app){
     panel = `<div class="phead"><h3>뚜껑</h3><span class="sub">1개만 골라요</span></div>
       <div class="mgrid">${LIDS.map(m => cardHTML("lid", m, tr.lid===m.id, m.cost-ol > left ? "코인 부족" : "")).join("")}</div>`;
   } else {
-    const isT2 = S.ti === 1, wk = writeKey();
+    const wk = writeKey();
     const picked = [tr.container, ...tr.inner, ...tr.layers, tr.lid].filter(Boolean).map(id => `<span>${byId[id].name}</span>`).join("");
-    const bad = isT2 ? heatNotes(t1, S.mode).concat(matFeedback(t1, S.mode)).filter(n => !n.ok) : [];
+    const bad = refTr && S.ti === 1 ? heatNotes(refTr, "hot").concat(matFeedback(refTr, "hot")).filter(n => !n.ok) : [];
+    const titleTxt = S.ti === 0 ? "이 재료들을 고른 까닭" : S.ti === 1 ? "1차에 비해 바꾼 점과 까닭" : "8코인으로 줄면서 남긴 것과 바뀐 점";
+    const subTxt = S.ti === 0 ? "1단계 탐구 결과를 근거로 왜 이 재료를 골랐는지 써요." : S.ti === 1 ? "12코인 최고 기록을 노리며 무엇을 어떻게 고쳤는지 써요." : "코인이 4개 줄었을 때 무엇을 꼭 남기고 무엇을 바꿨는지 써요.";
+    const hList = S.ti === 0 ? ["탐구해 보니 ", "공기층이 많아서 ", "뚜껑 틈을 막으면 ", "그래서 고른 재료는 "]
+      : S.ti === 1 ? ["1차 때는 ", "최고 기록을 위해 ", "대신 바꾼 재료는 ", "왜냐하면 "]
+      : ["코인이 8개로 줄어서 ", "꼭 남긴 재료는 ", "대신 바꾼 재료는 ", "왜냐하면 "];
+    const ph = S.ti === 0 ? "예) 1단계 탐구에서 스티로폼과 솜이 열 이동을 잘 막아서 골랐다. 뚜껑 틈은 테이프로 막았다."
+      : S.ti === 1 ? "예) 1차 때 뚜껑 틈으로 열이 빠져나가서 테이프로 막고, 구긴 신문지를 추가했다."
+      : "예) 코인이 줄어서 스티로폼 상자 대신 종이 상자로 바꾸고, 효과가 큰 스티로폼 판과 틈새 막기는 꼭 남겼다.";
     panel = `<div class="write">
-      <div class="phead" style="margin:0"><h3>${isT2 ? "8코인으로 줄면서 남긴 것과 바뀐 점" : "이 재료들을 고른 까닭"}</h3>
-        <span class="sub">${isT2 ? "무엇을 꼭 남겼고, 무엇을 왜 바꿨는지 써요." : "1단계 탐구 결과를 근거로 왜 이 재료를 골랐는지 써요."}</span></div>
-      ${isT2 && bad.length ? `<div class="prev1"><b>1차 장치에서 아쉬웠던 점</b><ul class="notes">${bad.map(n => `<li class="no"><i>!</i><span>${n.t}</span></li>`).join("")}</ul></div>` : ""}
+      <div class="phead" style="margin:0"><h3>${titleTxt}</h3><span class="sub">${subTxt}</span></div>
+      ${bad.length ? `<div class="prev1"><b>1차 장치에서 아쉬웠던 점</b><ul class="notes">${bad.map(n => `<li class="no"><i>!</i><span>${n.t}</span></li>`).join("")}</ul></div>` : ""}
       <div class="picked">${picked || '<span>아직 고른 재료가 없어요</span>'}</div>
-      ${helpers(isT2 ? ["코인이 8개로 줄어서 ", "꼭 남긴 재료는 ", "대신 바꾼 재료는 ", "왜냐하면 "] : ["탐구해 보니 ", "공기층이 많아서 ", "뚜껑 틈을 막으면 ", "그래서 고른 재료는 "])}
-      <textarea class="txt" id="wtxt" placeholder="${isT2 ? "예) 코인이 줄어서 스티로폼 상자 대신 종이 상자로 바꾸고, 탐구에서 효과가 좋았던 솜과 뚜껑 틈새 막기는 꼭 남겼다." : "예) 1단계 탐구에서 스티로폼과 솜이 열 이동을 잘 막아서 골랐다. 뚜껑 틈은 테이프로 막아 열이 드나들지 않게 한다."}">${esc(tr[wk])}</textarea>
+      ${helpers(hList)}
+      <textarea class="txt" id="wtxt" placeholder="${ph}">${esc(tr[wk])}</textarea>
     </div>`;
   }
+  const stageTag = S.ti === 0 ? "12코인 · 1차" : S.ti === 1 ? "12코인 · 2차" : "8코인 도전";
+  const stageTitle = S.ti === 0 ? "1차 설계" : S.ti === 1 ? "2차 개선 설계" : "8코인 재설계";
   app.innerHTML = `
   <div class="ttl">
-    <span class="tag">${S.ti===0 ? "2단계 · 12코인" : "3단계 · 8코인"}</span>
-    <h2>${S.ti===0 ? "1차 설계" : "8코인 재설계"}</h2>
-    <button class="nb-btn" id="openNb" type="button">📓 내 탐구 도감 (${exploredCount()}/${TOTAL_MATS})</button>
-    ${S.ti===1 && costOf(t1)<=B && !tr.container ? `<button class="nb-btn" id="copyT1" type="button">1차 재료 불러오기</button>` : ""}
+    <span class="tag">${stageTag}</span>
+    <h2>${stageTitle}</h2>
+    <span class="chip">${B}코인 최고 기록 ${bestGoal}</span>
+    <button class="nb-btn" id="openNb" type="button">${NOTEBOOK_ICON}<span>내 탐구 도감 (${exploredCount()}/${TOTAL_MATS})</span></button>
+    ${S.ti===2 && refTr && costOf(refTr)<=B && !tr.container ? `<button class="nb-btn" id="copyRef" type="button">12코인 재료 불러오기</button>` : ""}
   </div>
-  ${S.ti===1 ? t1RefHTML(t1,tr) : ""}
+  ${refTr ? refStripHTML(refTr, tr, refLabel) : ""}
   <div class="mat ${tab<4 ? "lockbox" : ""}">
     <aside class="side card">
-      <div class="photo">${devImg(tr, "지금 고른 재료로 만든 장치 단면", {mode:S.mode, arrows:true})}</div>
+      <div class="photo">${devImg(tr, "지금 고른 재료로 만든 장치 단면", {mode:"hot", arrows:true})}</div>
       <div class="coinbox"><span class="left">남은 코인 <b>${left}</b>개 <small class="sub">/ ${B}개</small></span><span class="coins">${Array.from({length:B},(_,i)=>`<span class="coin ${i>=left?"used":""}"></span>`).join("")}</span></div>
       <ul class="parts">${info.map((x,i) => `<li><button data-tab="${i}" class="${i===tab?"cur":""} ${x.ok?"ok":x.need?"need":"opt"}"><i>${x.ok?"✓":i+1}</i><span>${x.t}</span><em>${esc(x.sum)}</em></button></li>`).join("")}</ul>
     </aside>
@@ -2159,7 +2116,8 @@ function viewMat(app){
       <div class="card" id="panel">${panel}</div>
     </section>
   </div>`;
-  const prevLabel = `<span>← <span class="opt">${tab > 0 ? info[tab-1].t : S.ti === 1 ? "8코인 안내" : "재료 탐구실"}</span><span class="sh">이전</span></span>`;
+  const prevStepName = S.ti === 0 ? "재료 탐구실" : S.ti === 1 ? "1차 결과" : "8코인 안내";
+  const prevLabel = `<span>← <span class="opt">${tab > 0 ? info[tab-1].t : prevStepName}</span><span class="sh">이전</span></span>`;
   const nextLabel = tab < 4 ? `<span>다음<span class="opt">: ${info[tab+1].t}</span> →</span>` : "실험하러 가기 →";
   setBar(`<button class="btn sec" id="prev">${prevLabel}</button>`, `<button class="btn ${tab===4?"":"blue"}" id="next">${nextLabel}</button>`);
 
@@ -2169,7 +2127,7 @@ function viewMat(app){
   const rerender = fresh => { const p = $("#panel"), ps = p ? p.scrollTop : 0; keepScroll(() => viewMat(app)); const p2 = $("#panel"); if(p2) p2.scrollTop = fresh ? 0 : ps; };
   function updateMat(){
     const used = costOf(tr), left = B - used, info = tabInfo(tr);
-    const img = app.querySelector(".side .photo img"), nextSrc = deviceURL(tr, {mode:S.mode, arrows:true});
+    const img = app.querySelector(".side .photo img"), nextSrc = deviceURL(tr, {mode:"hot", arrows:true});
     if(img && img.getAttribute("src") !== nextSrc) img.src = nextSrc;
     const cb = app.querySelector(".coinbox .left b"); if(cb) cb.textContent = left;
     app.querySelectorAll(".coinbox .coins .coin").forEach((el, i) => el.classList.toggle("used", i >= left));
@@ -2203,16 +2161,16 @@ function viewMat(app){
     });
     const ordBox = app.querySelector("#panel .order");
     if(ordBox){
-      if(tab === 1) ordBox.textContent = tr.inner.length ? `감싸는 순서: ${md.item} → ` + tr.inner.map(id => byId[id].name).join(" → ") : `${md.item}을 감싸지 않아도 괜찮아요.`;
+      if(tab === 1) ordBox.textContent = tr.inner.length ? "감싸는 순서: 고구마 → " + tr.inner.map(id => byId[id].name).join(" → ") : "고구마를 감싸지 않아도 괜찮아요.";
       else if(tab === 2) ordBox.textContent = tr.layers.length ? "감싸는 순서: 통 → " + tr.layers.map(id => byId[id].name).join(" → ") : "통을 감싸지 않아도 괜찮아요.";
     }
-    const note = $("#compareNote"); if(note) note.outerHTML = t1RefHTML(t1,tr);
+    const note = $("#compareNote"); if(note && refTr) note.outerHTML = refStripHTML(refTr, tr, refLabel);
     const msg = $("#msg"); if(msg) msg.textContent = "";
   }
   tap($("#openNb"), () => { syncText(); openNotebookModal(true); });
-  if($("#copyT1")) tap($("#copyT1"), () => {
-    tr.container = t1.container; tr.inner = [...t1.inner]; tr.layers = [...t1.layers]; tr.lid = t1.lid;
-    save(); rerender(false); flash("1차 재료를 불러왔어요!", true);
+  if($("#copyRef") && refTr) tap($("#copyRef"), () => {
+    tr.container = refTr.container; tr.inner = [...refTr.inner]; tr.layers = [...refTr.layers]; tr.lid = refTr.lid;
+    save(); rerender(false); flash("12코인 재료를 불러왔어요!", true);
   });
   app.querySelectorAll("[data-tab]").forEach(b => tap(b, () => { syncText(); tab = +b.dataset.tab; rerender(true); scrollPanel(); }));
   app.querySelectorAll(".mc").forEach(b => b.onclick = () => pick(b.dataset.k, b.dataset.id, updateMat));
@@ -2242,7 +2200,13 @@ function viewMat(app){
     if(t){ t.classList.toggle("ok", x.ok); t.querySelector("b").textContent = x.ok ? "✓" : 5; }
   }
   function syncText(){ if($("#wtxt")) tr[writeKey()] = $("#wtxt").value; save(); }
-  tap($("#prev"), () => { syncText(); if(tab > 0){ tab--; rerender(true); scrollPanel(); } else go(S.ti === 1 ? "intro2" : "explore"); });
+  tap($("#prev"), () => {
+    syncText();
+    if(tab > 0){ tab--; rerender(true); scrollPanel(); }
+    else if(S.ti === 0) go("explore");
+    else if(S.ti === 1) go("report1", 0);
+    else go("intro2", 2);
+  });
   tap($("#next"), () => {
     syncText();
     if(tab < 4){ tab++; rerender(true); scrollPanel(); return; }
@@ -2250,7 +2214,7 @@ function viewMat(app){
     if(miss != null){
       const wn = nchar(tr[writeKey()]);
       tab = miss; rerender(true); scrollPanel();
-      flash(miss === 4 && wn > 0 ? (S.ti === 1 ? "남긴 것과 바뀐 점을 더 구체적으로 써 주세요" : "까닭을 더 구체적으로 써 주세요") : `아직 안 했어요: ${inf[miss].t}`);
+      flash(miss === 4 && wn > 0 ? "조금 더 구체적으로 써 주세요" : `아직 안 했어요: ${inf[miss].t}`);
       return;
     }
     modal("잠깐! 실험을 시작할까요?", "실험하러 가면 <b>고른 재료를 더 이상 바꿀 수 없어요.</b> 다 골랐는지 한 번 더 확인해 주세요.", "더 고칠래요", "실험하러 가기", () => { tr.locked = true; go("run"); });
@@ -2283,82 +2247,71 @@ function pick(k, id, done){
   save(); done();
 }
 
-/* ---------- 실험하기 (보온 · 보냉 공용) ---------- */
-function benchHTML(id, title, color, mode){
-  const isIce = (mode || S.mode) === "ice";
-  if(isIce){
-    return `<div class="bench"><div class="pot ice" aria-hidden="true"><i class="glow" id="glow${id}"></i><i class="water" id="water${id}"></i><img class="icube" id="ice${id}" src="${iceURL()}" alt=""></div>
-      <div><h4 style="color:${color}">${title}</h4><div class="tv" id="tv${id}" style="color:${color}">100.0%</div><div class="subtv" id="sub${id}">물 온도 0.0°C</div></div>
-      <div class="thermo ice"><i id="th${id}" style="height:100%"></i></div></div>`;
-  }
+/* ---------- 실험하기 (12코인 1차 · 12코인 2차 · 8코인 도전) ---------- */
+function benchHTML(id, title, color){
   return `<div class="bench"><div class="pot" aria-hidden="true"><i class="glow" id="glow${id}"></i><img class="stm" id="steam${id}" src="${steamURL()}" alt=""><img class="pt" src="${potatoURL()}" alt=""></div>
     <div><h4 style="color:${color}">${title}</h4><div class="tv" id="tv${id}" style="color:${color}">${T0}.0°C</div></div>
     <div class="thermo"><i id="th${id}" style="height:100%"></i></div></div>`;
 }
 function viewRun(app){
-  const md = getMode(), isIce = S.mode === "ice", cc = modeCols();
-  const tr = trial(), isT2 = S.ti === 1;
-  if(tr.predict < md.predMin || tr.predict > md.predMax) tr.predict = Math.round((md.predMin + md.predMax)/2);
+  const cc = modeCols("hot"), tr = trial(), B = budgetOf(S.ti);
+  const bt = finalOf(bestDevice(B, "hot").tau, "hot");
+  const refIdx = S.ti === 1 ? 0 : S.ti === 2 ? best12Idx() : -1;
+  const stageTag = S.ti === 0 ? "12코인 · 1차" : S.ti === 1 ? "12코인 · 2차" : "8코인 도전";
+  const curName = S.ti === 0 ? "12코인 1차" : S.ti === 1 ? "12코인 2차" : "8코인 도전";
+  const curCol = S.ti === 0 ? cc.t1 : S.ti === 1 ? cc.t2 : cc.t8;
+  const refName = S.ti === 1 ? "12코인 1차" : "12코인 최고";
+  const refCol = S.ti === 1 ? cc.t1 : cc.t2;
+  if(tr.predict < TA || tr.predict > T0) tr.predict = 55;
   app.innerHTML = `
-  <div class="ttl"><span class="tag">${isT2 ? "3단계 · 8코인" : "2단계 · 12코인"}</span><h2>실험 · 30분 지켜보기</h2></div>
+  <div class="ttl"><span class="tag">${stageTag}</span><h2>실험 · 30분 지켜보기</h2><span class="chip">${B}코인 최고 기록 ${fmt(bt)}°C</span></div>
   <div class="card pred">
-    <div class="q">${md.predQ}<small>${tr.done ? "실험이 끝나서 예상은 바꿀 수 없어요" : "막대를 밀어서 예상해 봐요"}</small></div>
-    <div class="slide"><input type="range" id="pred" min="${md.predMin}" max="${md.predMax}" step="1" value="${tr.predict}" ${tr.done?"disabled":""} aria-label="예상 값"><div class="ends"><span>${md.predEnds[0]}</span><span>${md.predEnds[1]}</span></div></div>
-    <span class="pv" id="pv">${tr.predict}${md.unit}</span>
+    <div class="q">30분 뒤 몇 °C일까요?<small>${tr.done ? "실험이 끝나서 예상은 바꿀 수 없어요" : "막대를 밀어서 예상해 봐요"}</small></div>
+    <div class="slide"><input type="range" id="pred" min="${TA}" max="${T0}" step="1" value="${tr.predict}" ${tr.done?"disabled":""} aria-label="예상 온도"><div class="ends"><span>교실 ${TA}°C</span><span>처음 ${T0}°C</span></div></div>
+    <span class="pv" id="pv">${tr.predict}°C</span>
   </div>
-  <p class="sub">수업용 계산 모형이에요. ${isIce ? "얼음이 녹는 동안은 0°C를 유지하다가 다 녹으면 물의 온도가 올라가요." : "실제 온도는 두께·습도·주변 조건에 따라 달라져요."} 열 이동 방향: <b>${md.dirText}</b></p>
+  <p class="sub">수업용 계산 모형이에요. 실제 온도는 두께·습도·주변 조건에 따라 달라져요. 열 이동 방향: <b>고구마(안) → 교실(밖)</b></p>
   <div class="runlay">
     <div class="benches">
       <div class="clock"><b id="clock">0분 / ${DUR}분</b><div class="pbar"><i id="pbar"></i></div></div>
-      ${benchHTML("b", md.bareLabel, "#76616B")}
-      ${isT2 ? benchHTML("c", "1차 (12코인)", cc.t1) : ""}
-      ${benchHTML("a", isT2 ? "2차 (8코인)" : "1차 (12코인)", isT2 ? cc.t2 : cc.t1)}
+      ${benchHTML("b", "그냥 둔 고구마", "#76616B")}
+      ${refIdx >= 0 ? benchHTML("c", refName, refCol) : ""}
+      ${benchHTML("a", curName, curCol)}
     </div>
     <div class="card" style="padding:14px;display:grid;gap:12px;align-content:start">
-      <div class="chart"><canvas id="chart" role="img" aria-label="시간에 따른 변화 그래프"></canvas></div>
+      <div class="chart"><canvas id="chart" role="img" aria-label="시간에 따른 고구마 온도 그래프"></canvas></div>
       <div class="res" id="res"></div><div id="observations"></div>
       <div class="observe-controls"><button class="btn sec" id="pauseRun" disabled>일시정지</button><button class="btn sec" id="stepRun">5분씩 관찰 →</button></div>
     </div>
   </div>`;
-  setBar(`<button class="btn blue" id="start">${tr.done ? "다시 보기" : "실험 시작 ▶"}</button>`, `<button class="btn" id="next" ${tr.done?"":"disabled"}>${isT2 ? "4단계 · 반대 물체 검증 →" : "1차 결과 보기 →"}</button>`);
-  const tauA = tauOf(tr, S.mode), tauC = tauOf(S.trials[0], S.mode);
-  const ch = addChart($("#chart"), seriesFor(S.ti, S.mode), 0, S.mode);
+  const nextText = S.ti === 2 ? "5단계 · 얼음 넣어 보기 →" : `${S.ti+1}차 결과 보기 →`;
+  setBar(`<button class="btn blue" id="start">${tr.done ? "다시 보기" : "실험 시작 ▶"}</button>`, `<button class="btn" id="next" ${tr.done?"":"disabled"}>${nextText}</button>`);
+  const tauA = tauOf(tr, "hot"), tauC = refIdx >= 0 ? tauOf(S.trials[refIdx], "hot") : TAU_BARE;
+  const ch = addChart($("#chart"), seriesFor(S.ti, "hot"), 0, "hot");
   let minute = tr.done ? DUR : 0, running = false, lastFrame = 0;
   const show = m => {
     minute = m;
-    $("#observations").innerHTML = dataTableHTML(S.ti, m, S.mode);
-    ch.upto = m; paintChart(ch.cv, ch.series, m, S.mode);
+    $("#observations").innerHTML = dataTableHTML(S.ti, m, "hot");
+    ch.upto = m; paintChart(ch.cv, ch.series, m, "hot");
     $("#clock").textContent = Math.floor(m)+"분 / "+DUR+"분";
     $("#pbar").style.width = (m/DUR*100)+"%";
     const upd = (id, tau) => {
-      const ev = evalAt(tau, m, S.mode);
-      if(isIce){
-        $("#tv"+id).textContent = ev.shortText;
-        $("#sub"+id).textContent = ev.melted ? `다 녹음 · 물 ${fmt(ev.temp)}°C` : `얼음 녹는 중 · 0.0°C`;
-        $("#th"+id).style.height = Math.max(4, ev.val)+"%";
-        $("#glow"+id).style.opacity = Math.max(0.08, ev.kept).toFixed(2);
-        $("#water"+id).style.height = Math.round((1 - ev.kept) * 62)+"%";
-        const sc = ev.melted ? 0 : (0.35 + 0.65 * Math.pow(ev.kept, 0.5));
-        $("#ice"+id).style.transform = `translateX(-50%) scale(${sc.toFixed(3)})`;
-        $("#ice"+id).style.opacity = ev.melted ? "0" : "1";
-      } else {
-        $("#tv"+id).textContent = ev.shortText;
-        $("#th"+id).style.height = Math.max(4, (ev.val-10)/(T0-10)*100)+"%";
-        $("#glow"+id).style.opacity = Math.max(0, ev.kept).toFixed(2);
-        $("#steam"+id).style.opacity = Math.min(1, Math.max(0, (ev.val-40)/(T0-45))).toFixed(2);
-      }
+      const ev = evalAt(tau, m, "hot");
+      $("#tv"+id).textContent = ev.shortText;
+      $("#th"+id).style.height = Math.max(4, (ev.val-10)/(T0-10)*100)+"%";
+      $("#glow"+id).style.opacity = Math.max(0, ev.kept).toFixed(2);
+      $("#steam"+id).style.opacity = Math.min(1, Math.max(0, (ev.val-40)/(T0-45))).toFixed(2);
     };
-    upd("a", tauA); upd("b", TAU_BARE); if(isT2) upd("c", tauC);
+    upd("a", tauA); upd("b", TAU_BARE); if(refIdx >= 0) upd("c", tauC);
   };
   const showRes = () => {
-    const f = finalEval(tauA, S.mode), d = Math.round((f.val - tr.predict)*10)/10;
-    const moreTxt = isIce ? "차이 (실제 얼음이 더 많이 남았어요)" : "차이 (실제가 더 따뜻해요)";
-    const lessTxt = isIce ? "차이 (실제 얼음이 더 녹았어요)" : "차이 (실제가 더 식었어요)";
-    $("#res").innerHTML = `<b>30분 뒤 ${f.text}</b> · 내 예상 ${tr.predict}${md.unit}와 ${fmt(Math.abs(d))}${isIce?"%p":"°C"} ${d>0?moreTxt:d<0?lessTxt:"차이 — 딱 맞혔어요!"}`;
+    const f = finalOf(tauA, "hot"), d = Math.round((f - tr.predict)*10)/10, gap = Math.round((bt - f)*10)/10;
+    const goalTxt = gap <= 0.05 ? ` · <b>${B}코인 최고 기록 달성!</b>` : ` · ${B}코인 최고 기록(${fmt(bt)}°C)까지 ${fmt(gap)}°C`;
+    $("#res").innerHTML = `<b>30분 뒤 ${fmt(f)}°C</b> · 예상 ${tr.predict}°C와 ${fmt(Math.abs(d))}°C 차이${goalTxt}`;
     $("#res").classList.add("show");
   };
   show(tr.done ? DUR : 0); if(tr.done) showRes();
-  $("#pred").oninput = e => { tr.predict = +e.target.value; $("#pv").textContent = tr.predict+md.unit; save(); };
+  $("#pred").oninput = e => { tr.predict = +e.target.value; $("#pv").textContent = tr.predict+"°C"; save(); };
   const finish = () => {
     running = false; raf = null; tr.done = true; save();
     $("#start").disabled = false; $("#start").textContent = "다시 보기";
@@ -2368,8 +2321,7 @@ function viewRun(app){
   const tick = now => {
     if(!running) return;
     const elapsed = Math.max(0, now-lastFrame); lastFrame = now;
-    const reduce = reduceMotion();
-    show(Math.min(DUR, minute + elapsed/(reduce ? 1 : 9000)*DUR));
+    show(Math.min(DUR, minute + elapsed/(reduceMotion() ? 1 : 9000)*DUR));
     if(minute < DUR) raf = requestAnimationFrame(tick); else finish();
   };
   const pause = () => { running = false; if(raf) cancelAnimationFrame(raf); raf = null; $("#pauseRun").textContent = "계속 관찰"; };
@@ -2389,161 +2341,179 @@ function viewRun(app){
     if(minute>=DUR) finish();
   });
   if(tr.done) $("#stepRun").disabled = true;
-  tap($("#next"), () => isT2 ? go("cross", 1) : go("report1", 0));
+  tap($("#next"), () => S.ti === 2 ? go("cross", 2) : go("report1", S.ti));
 }
 
 /* ---------- 보고서 조각 ---------- */
-function reasonKeys(tr, mode){
-  const md = getMode(mode), keys = [];
+function reasonKeys(tr){
+  const keys = [];
   if(tr.container) keys.push(["c:"+tr.container, byId[tr.container].name]);
-  (tr.inner||[]).forEach(id => keys.push(["i:"+id, `${byId[id].name} (${md.item} 감싸기)`]));
+  (tr.inner||[]).forEach(id => keys.push(["i:"+id, byId[id].name+" (고구마 감싸기)"]));
   [...new Set(tr.layers)].forEach(id => keys.push(["l:"+id, byId[id].name]));
   if(tr.lid) keys.push(["lid", byId[tr.lid].name]);
   return keys;
 }
-function materialsListHTML(tr, mode){
-  return `<ul class="mlist">${reasonKeys(tr, mode).map(([k,nm]) => {
+function materialsListHTML(tr){
+  return `<ul class="mlist">${reasonKeys(tr).map(([k,nm]) => {
     const id = k === "lid" ? null : k.split(":")[1];
     const src = id ? cardSrc(k[0] === "c" ? "c" : "m", id) : cardSrc("lid", tr.lid, tr.container || "styro");
     return `<li><span class="sw">${imgTag(src)}</span>${esc(nm)}</li>`; }).join("")}</ul>`;
 }
 const notesHTML = arr => `<ul class="notes">${arr.map(n => `<li class="${n.ok?"ok":"no"}"><i>${n.ok?"✓":"!"}</i><span>${n.t}</span></li>`).join("")}</ul>`;
 function rankHTML(upToTrial){
-  const md = getMode(), B = budgetOf(upToTrial), base = S.trials[upToTrial], bd = bestDevice(B, S.mode);
-  const items = upToTrial > 0 ? variantsOf(base, B, S.mode) : [];
-  items.forEach(it => it.val = finalOf(it.tau, S.mode));
-  items.push({name:md.bareLabel, val:finalOf(TAU_BARE, S.mode)});
-  if(upToTrial > 0){
-    items.push({name:`코인 ${B}개 최고 장치`, val:finalOf(bd.tau, S.mode), ref:true});
+  const B = budgetOf(upToTrial), base = S.trials[upToTrial], bd = bestDevice(B, "hot");
+  const items = upToTrial >= 2 ? variantsOf(base, B, "hot") : [];
+  items.forEach(it => it.val = finalOf(it.tau, "hot"));
+  items.push({name:"그냥 둔 고구마", val:finalOf(TAU_BARE, "hot")});
+  items.push({name:`코인 ${B}개 최고 장치 (목표)`, val:finalOf(bd.tau, "hot"), ref:true});
+  if(upToTrial >= 2){
     items.push({name:`코인 ${B}개 장치 상위 25%`, val:bd.qs.top25, ref:true});
     items.push({name:`코인 ${B}개 장치 중간`, val:bd.qs.mid, ref:true});
     items.push({name:`코인 ${B}개 장치 하위 25%`, val:bd.qs.low25, ref:true});
   }
-  for(let i = 0; i <= upToTrial; i++) if(S.trials[i].done) items.push({name:`나의 ${i+1}차 장치 (코인 ${costOf(S.trials[i])}개)`, val:finalOf(tauOf(S.trials[i], S.mode), S.mode), mine:true});
+  const labels = ["나의 12코인 1차", "나의 12코인 2차", "나의 8코인 도전"];
+  for(let i = 0; i <= upToTrial; i++) if(S.trials[i] && S.trials[i].done) items.push({name:`${labels[i]} (코인 ${costOf(S.trials[i])}개)`, val:finalOf(tauOf(S.trials[i], "hot"), "hot"), mine:true});
   items.sort((a,b) => b.val - a.val || (b.mine?1:0) - (a.mine?1:0));
   return `<ol class="rank">${items.map((it,i) => `<li class="${it.mine?"mine":it.ref?"ref":""}"><span class="n">${i+1}</span><span class="nm">${esc(it.name)}</span>
-      <span class="bar"><i style="width:${Math.max(4,Math.round(keptOf(it.val, S.mode)*100))}%"></i></span><span class="t">${fmt(it.val)}${md.unit}</span></li>`).join("")}</ol>
-    ${base.done && upToTrial > 0 ? `<p class="toppct">내 2차(8코인) 장치는 코인 ${B}개를 쓴 장치 중 <b>상위 ${topPct(finalOf(tauOf(base, S.mode), S.mode), B, S.mode)}%</b>예요.</p>` : ""}
-    ${upToTrial===0 ? `<p class="sub">8코인 재설계까지 마치면 전체 랭킹이 공개돼요.</p>` : `<p class="sub" style="margin:0">파란 줄은 코인 ${B}개 조합 ${bd.full.length.toLocaleString()}가지 기준이고, 나머지는 내 2차 장치에서 설계를 바꾼 가상 결과예요.</p>`}`;
+      <span class="bar"><i style="width:${Math.max(4,Math.round(keptOf(it.val, "hot")*100))}%"></i></span><span class="t">${fmt(it.val)}°C</span></li>`).join("")}</ol>
+    ${base.done ? `<p class="toppct">내 장치는 코인 ${B}개를 쓴 장치 중 <b>상위 ${topPct(finalOf(tauOf(base, "hot"), "hot"), B, "hot")}%</b>예요.</p>` : ""}`;
 }
-function heatPathHTML(tr, mode){
-  mode = mode || S.mode;
-  const isIce = mode === "ice", h = heatLossOf(tr, mode);
-  const paths = [["옆벽·감싼 재료", h.wall], ["뚜껑 틈", h.gap], ["물의 증발", h.evaporation], ["젖은 수건 열전달", h.wet]];
-  const title = isIce ? "열이 들어온 경로 · 계산 모형 속 비중" : "열이 빠져나간 경로 · 계산 모형 속 비중";
-  return `<div class="heatpath"><p class="sub">${title}</p>${paths.filter(x => x[1]>0).map(([name,value]) => `<div class="hp"><span>${name}</span><i><b style="width:${value/h.total*100}%"></b></i><em>${Math.round(value/h.total*100)}%</em></div>`).join("")}<p class="sub">전체 열 이동 중 각 경로의 비중이에요. 실제로 측정한 값이 아닌 수업용 계산 모형이에요.</p></div>`;
+function heatPathHTML(tr){
+  const h = heatLossOf(tr, "hot");
+  const paths = [["옆벽·감싼 재료", h.wall], ["뚜껑 틈", h.gap], ["물의 증발", h.evaporation]];
+  return `<div class="heatpath"><p class="sub">열이 빠져나간 경로 · 계산 모형 속 비중</p>${paths.filter(x => x[1]>0).map(([name,value]) => `<div class="hp"><span>${name}</span><i><b style="width:${value/h.total*100}%"></b></i><em>${Math.round(value/h.total*100)}%</em></div>`).join("")}<p class="sub">전체 열 이동 중 각 경로의 비중이에요. 실제로 측정한 값이 아닌 수업용 계산 모형이에요.</p></div>`;
 }
 function dataTableHTML(upto, minutes, mode){
-  mode = mode || S.mode;
+  mode = mode || "hot";
   const md = getMode(mode), series = seriesFor(upto, mode);
   return `<div style="overflow-x:auto"><table class="observations"><caption>5분 간격 관찰 기록 · ${md.metricName} (${md.unit})</caption><thead><tr><th scope="col">시간</th>${series.map(s => `<th scope="col">${s.label}</th>`).join("")}</tr></thead><tbody>${[0,5,10,15,20,25,30].map(t => `<tr><th scope="row">${t}분</th>${series.map(s => `<td>${t<=minutes ? evalAt(s.tau, t, mode).shortText : "—"}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
 
-/* ---------- 1차(12코인) 결과 보고서 ---------- */
+/* ---------- 12코인 결과 보고서 (1차 / 2차 · 최고점 달성 시 8코인 직행) ---------- */
 function viewReport1(app){
-  const md = getMode(), isIce = S.mode === "ice", tr = S.trials[0];
-  const f = finalEval(tauOf(tr, S.mode), S.mode), bare = finalEval(TAU_BARE, S.mode);
-  const st = starsOf(f.val, BUDGETS[0], S.mode), pd = Math.round((f.val - tr.predict)*10)/10;
-  const diffBare = Math.round((f.val - bare.val)*10)/10;
+  const idx = S.ti === 1 ? 1 : 0, tr = S.trials[idx];
+  const f = finalOf(tauOf(tr, "hot"), "hot"), bare = finalOf(TAU_BARE, "hot");
+  const st = starsOf(f, 12, "hot"), pd = Math.round((f - tr.predict)*10)/10;
+  const bd12 = bestDevice(12, "hot"), bt12 = finalOf(bd12.tau, "hot");
+  const gap = Math.round((bt12 - f)*10)/10;
+  const hitMax = gap <= 0.05;
+  const hit5 = st === 5;
+  const banner = hitMax
+    ? {bg:"var(--goodsoft)", col:"var(--good)", txt:`축하해요! 12코인 최고 기록(${fmt(bt12)}°C)을 달성했어요! ${idx===0?"바로 8코인 도전에 갈 수 있어요.":"이제 8코인 도전에 나서 볼까요?"}`}
+    : idx === 0
+      ? {bg:"var(--yamsoft)", col:"var(--ink)", txt:`12코인 최고 기록(${fmt(bt12)}°C)까지 ${fmt(gap)}°C 남았어요. 부족한 점을 고쳐서 2차에 도전해 봐요!`}
+      : {bg:"var(--coolsoft)", col:"var(--cool)", txt:`12코인 실험을 마쳤어요(1차 ${fmt(finalOf(tauOf(S.trials[0],"hot"),"hot"))}°C → 2차 ${fmt(f)}°C). 이제 8코인 재설계에 도전해요!`};
+
   app.innerHTML = `
-  <div class="ttl"><span class="tag">2단계</span><h2>1차 (12코인) 실험 결과</h2></div>
+  <div class="ttl"><span class="tag">12코인 · ${idx+1}차</span><h2>${idx+1}차 실험 결과</h2></div>
   <div class="big">
-    <div class="tile main"><span class="k">1차 장치 · 30분 뒤</span><span class="v">${f.shortText}</span><span class="stars">${starStr(st)}</span><span class="s">${TITLES[st]} · 12코인 중 상위 ${topPct(f.val, BUDGETS[0], S.mode)}%</span></div>
-    <div class="tile"><span class="k">${md.bareLabel}</span><span class="v" style="color:var(--mute)">${bare.shortText}</span><span class="s">장치 덕분에 ${fmt(diffBare)}${isIce?"%p 더 남음":"°C 더 따뜻"}</span></div>
-    <div class="tile"><span class="k">내 예상</span><span class="v">${tr.predict}${md.unit}</span><span class="s">실제와 ${fmt(Math.abs(pd))}${isIce?"%p":"°C"} 차이</span></div>
-    <div class="tile"><span class="k">쓴 코인</span><span class="v">${costOf(tr)}개</span><span class="s">12개 중</span></div>
+    <div class="tile main"><span class="k">${idx+1}차 장치 · 30분 뒤</span><span class="v">${fmt(f)}°C</span><span class="stars">${starStr(st)}</span><span class="s">${TITLES[st]} · 12코인 중 상위 ${topPct(f, 12, "hot")}%</span></div>
+    <div class="tile"><span class="k">12코인 최고 기록 (목표)</span><span class="v" style="color:var(--good)">${fmt(bt12)}°C</span><span class="s">${hitMax ? "최고 기록 달성!" : `목표까지 ${fmt(gap)}°C 남음`}</span></div>
+    <div class="tile"><span class="k">내 예상</span><span class="v">${tr.predict}°C</span><span class="s">실제와 ${fmt(Math.abs(pd))}°C 차이</span></div>
+    <div class="tile"><span class="k">쓴 코인</span><span class="v">${costOf(tr)}개</span><span class="s">12개 중 · 그냥 둔 고구마 ${fmt(bare)}°C</span></div>
   </div>
+  <div class="verdict" style="background:${banner.bg};color:${banner.col}">${banner.txt}</div>
   <div class="g2">
-    <div class="card"><h3 style="margin:0">내 1차 장치</h3><div class="photo">${devImg(tr, "1차 장치 단면", {mode:S.mode, arrows:true})}</div><h4>고른 재료</h4>${materialsListHTML(tr)}<h4>고른 까닭</h4><p>${esc(tr.why)}</p></div>
-    <div class="card"><h3 style="margin:0">${isIce ? "열은 어디로 들어왔을까?" : "열은 어디로 빠져나갔을까?"}</h3>${heatPathHTML(tr)}${notesHTML(heatNotes(tr))}<h4>재료별 피드백</h4>${notesHTML(matFeedback(tr))}</div>
+    <div class="card"><h3 style="margin:0">내 ${idx+1}차 장치</h3><div class="photo">${devImg(tr, `${idx+1}차 장치 단면`, {mode:"hot", arrows:true})}</div><h4>고른 재료</h4>${materialsListHTML(tr)}<h4>${idx===0?"고른 까닭":"1차에 비해 바꾼 점"}</h4><p>${esc(idx===0?tr.why:tr.changes)}</p></div>
+    <div class="card"><h3 style="margin:0">열은 어디로 빠져나갔을까?</h3>${heatPathHTML(tr)}${notesHTML(heatNotes(tr, "hot"))}<h4>재료별 피드백</h4>${notesHTML(matFeedback(tr, "hot"))}</div>
   </div>
-  <div class="card" style="margin-bottom:16px"><h3>30분 변화 그래프</h3><div class="chart"><canvas id="chart" role="img" aria-label="1차 변화 그래프"></canvas></div></div>
-  <div class="card"><h3>직접 실험한 결과 비교</h3>${rankHTML(0)}</div>`;
-  setBar(`<span></span>`, `<button class="btn" id="next">3단계 · 8코인 재설계 도전하기 →</button>`);
-  addChart($("#chart"), seriesFor(0, S.mode), DUR, S.mode);
-  $("#chart").parentElement.insertAdjacentHTML("afterend", dataTableHTML(0, DUR, S.mode));
-  tap($("#next"), () => {
+  <div class="card" style="margin-bottom:16px"><h3>30분 온도 변화 그래프</h3><div class="chart"><canvas id="chart" role="img" aria-label="온도 변화 그래프"></canvas></div></div>
+  <div class="card"><h3>목표 기록과 비교</h3>${rankHTML(idx)}</div>`;
+
+  const goT2 = () => {
+    S.skippedT2 = false;
     if(!S.trials[1].started){
-      S.trials[1] = newTrial();
-      S.trials[1].predict = S.trials[0].predict;
+      const t1 = S.trials[0];
+      S.trials[1] = Object.assign(newTrial(), JSON.parse(JSON.stringify({container:t1.container, inner:t1.inner, layers:t1.layers, lid:t1.lid, predict:t1.predict})));
       S.trials[1].started = true;
     }
-    go("intro2", 1);
-  });
+    go("mat", 1);
+  };
+  const goT8 = skip => {
+    if(skip) S.skippedT2 = true;
+    go("intro2", 2);
+  };
+
+  if(idx === 0 && hitMax){
+    setBar(`<button class="btn sec" id="toT2">12코인 2차도 해 보기</button>`, `<button class="btn" id="toT8">8코인 도전으로 바로 가기 →</button>`);
+    tap($("#toT2"), goT2);
+    tap($("#toT8"), () => goT8(true));
+  } else if(idx === 0){
+    setBar(hit5 ? `<button class="btn sec" id="toT8">바로 8코인 도전하기</button>` : `<span></span>`, `<button class="btn" id="toT2">12코인 2차 도전하기 →</button>`);
+    tap($("#toT2"), goT2);
+    if($("#toT8")) tap($("#toT8"), () => goT8(true));
+  } else {
+    setBar(`<span></span>`, `<button class="btn" id="toT8">8코인 재설계 도전하기 →</button>`);
+    tap($("#toT8"), () => goT8(false));
+  }
+  addChart($("#chart"), seriesFor(idx, "hot"), DUR, "hot");
+  $("#chart").parentElement.insertAdjacentHTML("afterend", dataTableHTML(idx, DUR, "hot"));
 }
 
-/* ---------- Step 4: 내 상자 반대 물체 교차 검증 ---------- */
-function crossOptsFor(oppMode){
-  if(oppMode === "ice") return [
-    ["slow", "🧊 그냥 둔 얼음보다 천천히 녹는다", "단열재가 바깥의 따뜻한 열이 들어오는 걸 막아 줄 것 같다"],
-    ["same", "💧 그냥 둔 얼음과 비슷하게 녹는다", "보온 상자라서 얼음에는 별 효과가 없을 것 같다"],
-    ["fast", "🔥 오히려 얼음이 더 빨리 녹는다", "솜·수건 같은 재료는 따뜻하게 해 줘서 얼음을 녹일 것 같다"]
-  ];
+/* ---------- Step 5: 같은 상자에 얼음 넣어 보기 (보냉 검증) ---------- */
+function crossOptsFor(){
   return [
-    ["slow", "🍠 그냥 둔 고구마보다 천천히 식는다", "단열재가 안쪽의 열이 밖으로 나가는 걸 막아 줄 것 같다"],
-    ["same", "💨 그냥 둔 고구마와 비슷하게 식는다", "보냉 상자라서 고구마에는 별 효과가 없을 것 같다"],
-    ["fast", "❄️ 오히려 고구마가 더 빨리 식는다", "얼음을 지키던 재료라 고구마를 식힐 것 같다"]
+    ["slow", "그냥 둔 얼음보다 천천히 녹는다", "단열재가 바깥의 따뜻한 열이 들어오는 걸 막아 줄 것 같다"],
+    ["same", "그냥 둔 얼음과 비슷하게 녹는다", "고구마 보온 상자라서 얼음에는 별 효과가 없을 것 같다"],
+    ["fast", "오히려 얼음이 더 빨리 녹는다", "솜·수건 같은 재료는 따뜻하게 해 줘서 얼음을 녹일 것 같다"]
   ];
 }
-function crossFeedbackText(pred, oppMode, evOpp, bareOpp){
-  const diff = Math.round((evOpp.val - bareOpp.val)*10)/10;
-  const opp = getMode(oppMode), cur = getMode(S.mode);
-  const resDesc = oppMode === "ice"
-    ? `그냥 둔 얼음(${bareOpp.shortText})보다 얼음이 <b>${fmt(diff)}%p</b>나 더 많이 남았어요!`
-    : `그냥 둔 고구마(${bareOpp.shortText})보다 <b>${fmt(diff)}°C</b>나 더 따뜻하게 지켜졌어요!`;
-  if(pred === "slow") return `<b>예상 적중!</b> ${resDesc} ${cur.short}을 지키던 상자가 ${opp.short}도 똑같이 잘 지켜 냈어요.`;
-  if(pred === "fast") return `<b>놀라운 반전!</b> ${resDesc} 솜·수건·스티로폼은 스스로 열이나 냉기를 만드는 재료가 아니라, <b>열의 이동을 막는 벽</b>이기 때문이에요!`;
+function crossFeedbackText(pred, evIce, bareIce){
+  const diff = Math.round((evIce.val - bareIce.val)*10)/10;
+  const resDesc = `그냥 둔 얼음(${bareIce.shortText})보다 얼음이 <b>${fmt(diff)}%p</b>나 더 많이 남았어요!`;
+  if(pred === "slow") return `<b>예상 적중!</b> ${resDesc} 군고구마를 지키던 상자가 얼음도 똑같이 잘 지켜 냈어요.`;
+  if(pred === "fast") return `<b>놀라운 반전!</b> ${resDesc} 솜·수건·스티로폼은 스스로 열을 만드는 재료가 아니라, <b>열의 이동을 막는 벽</b>이기 때문이에요.`;
   return `<b>확인해 봤어요!</b> ${resDesc} 보온에 잘 쓰이던 단열 상자는 보냉에서도 똑같이 열 이동을 늦춰 줘요.`;
 }
 function viewCross(app){
-  const curM = S.mode, oppM = otherMode(curM), cur = getMode(curM), opp = getMode(oppM);
-  const tIdx = S.cross.trialIdx === 0 && S.trials[0].container ? 0 : 1;
-  const box = S.trials[tIdx].container ? S.trials[tIdx] : S.trials[0];
-  const evCur = finalEval(tauOf(box, curM), curM);
-  const tauOpp = tauOf(box, oppM), evOpp = finalEval(tauOpp, oppM), bareOpp = finalEval(TAU_BARE, oppM);
-  const opts = crossOptsFor(oppM);
+  const b12i = best12Idx();
+  const tIdx = S.cross.trialIdx === b12i && S.trials[b12i].container ? b12i : 2;
+  const box = (S.trials[tIdx] && S.trials[tIdx].container) ? S.trials[tIdx] : S.trials[b12i];
+  const evHot = finalEval(tauOf(box, "hot"), "hot");
+  const tauIce = tauOf(box, "ice"), evIce = finalEval(tauIce, "ice"), bareIce = finalEval(TAU_BARE, "ice");
+  const opts = crossOptsFor();
 
   app.innerHTML = `
-  <div class="ttl"><span class="tag" style="background:var(--good)">4단계</span><h2>반대 물체 검증 · 같은 상자에 ${opp.itemFull}을 넣으면?</h2></div>
+  <div class="ttl"><span class="tag" style="background:var(--good)">5단계</span><h2>얼음 검증 · 같은 상자에 얼음을 넣으면?</h2></div>
   <div class="cross-box">
     <div class="card cross-pred">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-        <h3 style="margin:0">방금 만든 내 상자에 ${cur.itemFull} 대신 <b>${opp.itemFull}</b>을 넣으면 어떻게 될까요?</h3>
+        <h3 style="margin:0">방금 만든 내 상자에 군고구마 대신 <b>얼음</b>을 넣으면 어떻게 될까요?</h3>
         <div class="box-switch">
-          <button type="button" data-cbox="1" class="${tIdx===1?"on":""}">2차 상자 (8코인)</button>
-          <button type="button" data-cbox="0" class="${tIdx===0?"on":""}">1차 상자 (12코인)</button>
+          <button type="button" data-cbox="2" class="${tIdx===2?"on":""}">8코인 상자</button>
+          <button type="button" data-cbox="${b12i}" class="${tIdx===b12i?"on":""}">12코인 상자</button>
         </div>
       </div>
-      <p class="sub" style="margin:0">먼저 내 생각을 골라 보세요. (${opp.startLabel} ${opp.startVal} · ${opp.roomLabel} ${opp.roomVal} · 30분)</p>
+      <p class="sub" style="margin:0">먼저 내 생각을 골라 보세요. (처음 얼음 100% 0°C · 여름 교실 28°C · 30분)</p>
       <div class="cross-opts">${opts.map(([k,t,d]) => `<button type="button" class="cross-opt ${S.cross.pred===k?"on":""}" data-cpred="${k}" aria-pressed="${S.cross.pred===k}"><span>${t}</span><small>${d}</small></button>`).join("")}</div>
       <div class="exp-runrow">
-        <button class="btn" id="runCross" type="button" ${S.cross.pred?"":"disabled"}>${S.cross.done ? `다시 확인하기 ▶` : `내 상자에 ${opp.itemFull} 넣어 보기 ▶`}</button>
+        <button class="btn" id="runCross" type="button" ${S.cross.pred?"":"disabled"}>${S.cross.done ? "다시 확인하기 ▶" : "내 상자에 얼음 넣어 보기 ▶"}</button>
         ${!S.cross.pred ? `<span class="sub" id="crossHint">위에서 예상을 먼저 고르면 실험 버튼이 열려요.</span>` : ""}
       </div>
     </div>
 
     <div class="cross-vs">
       <div class="card cross-card">
-        <span class="dir ${curM==="ice"?"in":"out"}">${cur.short} (${cur.badge}) · ${cur.dirShort}</span>
-        <div class="photo">${devImg(box, `${cur.short} 단면`, {mode:curM, arrows:true})}</div>
-        <div class="bigval" style="color:var(--${curM==="ice"?"icy":"warm"})">${evCur.shortText}</div>
-        <p class="sub" style="margin:0">${cur.dirText}으로 이동하는 열을 내 상자가 늦췄어요.</p>
+        <span class="dir out">군고구마 (보온) · 열이 안에서 밖으로</span>
+        <div class="photo">${devImg(box, "군고구마 단면", {mode:"hot", arrows:true})}</div>
+        <div class="bigval" style="color:var(--warm)">${evHot.shortText}</div>
+        <p class="sub" style="margin:0">고구마(안) → 교실(밖)으로 빠져나가는 열을 내 상자가 늦췄어요.</p>
       </div>
       <div class="card cross-card">
-        <span class="dir ${oppM==="ice"?"in":"out"}">${opp.short} (${opp.badge}) · ${opp.dirShort} (화살표 반대!)</span>
-        <div class="photo">${devImg(box, `${opp.short} 단면`, {mode:oppM, arrows:true})}</div>
-        <div class="bigval" id="crossVal" style="color:var(--${oppM==="ice"?"icy":"warm"})">${S.cross.done ? evOpp.shortText : "실험 전"}</div>
-        <p class="sub" style="margin:0">${opp.dirText}으로 이동하는 열을 <b>똑같은 상자</b>가 막아 줘요.</p>
+        <span class="dir in">얼음 (보냉) · 열이 밖에서 안으로</span>
+        <div class="photo">${devImg(box, "얼음 단면", {mode:"ice", arrows:true})}</div>
+        <div class="bigval" id="crossVal" style="color:var(--icy)">${S.cross.done ? evIce.shortText : "실험 전"}</div>
+        <p class="sub" style="margin:0">여름 교실(밖) → 얼음(안)으로 들어오는 열을 <b>똑같은 상자</b>가 막아 줘요.</p>
       </div>
     </div>
 
     <div class="card" id="crossChartCard" ${S.cross.done ? "" : "hidden"} style="display:grid;gap:12px">
-      <h3 style="margin:0">같은 상자에 ${opp.itemFull}을 넣었을 때 30분 변화</h3>
-      <div class="chart"><canvas id="crossChart" role="img" aria-label="반대 물체 교차 실험 그래프"></canvas></div>
-      <div class="exp-msg" id="crossFb">${S.cross.done ? crossFeedbackText(S.cross.pred, oppM, evOpp, bareOpp) : ""}</div>
+      <h3 style="margin:0">같은 상자에 얼음을 넣었을 때 30분 변화</h3>
+      <div class="chart"><canvas id="crossChart" role="img" aria-label="얼음 검증 그래프"></canvas></div>
+      <div class="exp-msg" id="crossFb">${S.cross.done ? crossFeedbackText(S.cross.pred, evIce, bareIce) : ""}</div>
       <div class="principle">
-        <h3>오늘의 핵심 원리</h3>
-        <p>단열은 따뜻하게 만들거나 차갑게 만드는 것이 아니라, <b>주변과 물체 사이의 열 이동을 늦추는 것</b>이에요. 그래서 같은 단열 상자가 보온(군고구마)과 보냉(얼음) 모두에 효과가 있어요!</p>
+        <h4>오늘의 핵심 원리</h4>
+        <p>단열은 따뜻하게 만들거나 차갑게 만드는 것이 아니라, <b>주변과 물체 사이의 열 이동을 늦추는 것</b>이에요. 그래서 같은 단열 상자가 보온(군고구마)과 보냉(얼음) 모두에 효과가 있어요.</p>
       </div>
     </div>
   </div>`;
@@ -2554,11 +2524,11 @@ function viewCross(app){
   );
 
   const oppSeries = [
-    {label:opp.bareLabel, color:modeCols(oppM).bare, dash:[8,7], tau:TAU_BARE, width:3},
-    {label:`내 ${tIdx+1}차 상자`, color:modeCols(oppM).t2, tau:tauOpp, width:5}
+    {label:"그냥 둔 얼음", color:modeCols("ice").bare, dash:[8,7], tau:TAU_BARE, width:3},
+    {label:tIdx===2?"내 8코인 상자":"내 12코인 상자", color:modeCols("ice").t2, tau:tauIce, width:5}
   ];
   let ch = null;
-  if(S.cross.done){ ch = addChart($("#crossChart"), oppSeries, DUR, oppM); }
+  if(S.cross.done){ ch = addChart($("#crossChart"), oppSeries, DUR, "ice"); }
 
   app.querySelectorAll("[data-cbox]").forEach(b => tap(b, () => {
     S.cross.trialIdx = +b.dataset.cbox; save(); viewCross(app);
@@ -2573,89 +2543,89 @@ function viewCross(app){
     if(!S.cross.pred) return flash("먼저 예상을 골라 주세요!");
     stopRun();
     $("#crossChartCard").hidden = false;
-    if(!ch) ch = addChart($("#crossChart"), oppSeries, 0, oppM);
+    if(!ch) ch = addChart($("#crossChart"), oppSeries, 0, "ice");
     const btn = $("#runCross"); btn.disabled = true; btn.textContent = "30분 확인 중…";
-    const t0 = performance.now(), durMs = reduceMotion() ? 1 : 2200;
+    const t0 = performance.now(), durMs = reduceMotion() ? 1 : 2000;
     const tick = now => {
       const p = Math.min(1, (now - t0) / durMs), m = p * DUR;
-      ch.upto = m; paintChart(ch.cv, ch.series, m, oppM);
-      $("#crossVal").textContent = evalAt(tauOpp, m, oppM).shortText;
+      ch.upto = m; paintChart(ch.cv, ch.series, m, "ice");
+      $("#crossVal").textContent = evalAt(tauIce, m, "ice").shortText;
       if(p < 1) raf = requestAnimationFrame(tick);
       else {
         raf = null; S.cross.done = true; save();
         btn.disabled = false; btn.textContent = "다시 확인하기 ▶";
         $("#next").disabled = false;
-        $("#crossFb").innerHTML = crossFeedbackText(S.cross.pred, oppM, evOpp, bareOpp);
+        $("#crossFb").innerHTML = crossFeedbackText(S.cross.pred, evIce, bareIce);
         $("#crossChartCard").scrollIntoView({behavior:"smooth", block:"nearest"});
         flash("열의 이동 방향이 반대로 바뀌어도 단열 원리는 같아요!", true);
       }
     };
     raf = requestAnimationFrame(tick);
   });
-  tap($("#back"), () => go("run", 1));
-  tap($("#next"), () => go("final", 1));
+  tap($("#back"), () => go("run", 2));
+  tap($("#next"), () => go("final", 2));
 }
 
-/* ---------- 최종 보고서 ---------- */
-function verdictOf(a, b, mode){
-  mode = mode || S.mode;
-  const isIce = mode === "ice", u = isIce ? "%p" : "°C";
-  const fa = finalOf(tauOf(a, mode), mode), fb = finalOf(tauOf(b, mode), mode), d = Math.round((fb-fa)*10)/10;
-  const savedC = costOf(a) - costOf(b);
-  if(d >= 0 && savedC > 0) return {c:"good", t:`대단해요! 코인을 ${savedC}개 아끼고도 1차보다 ${fmt(d)}${u} 더 잘 지켰어요!`, s:`코인을 ${savedC}개 아끼고 1차보다 ${fmt(d)}${u} 더 잘 지켰어요!`};
-  if(d > 0) return {c:"good", t:`2차(8코인) 장치가 1차(12코인)보다 ${fmt(d)}${u} 더 잘 지켰어요!`};
-  if(savedC > 0) return {c:"cool", t:`코인을 ${savedC}개 아꼈고, 30분 뒤 결과 차이는 ${fmt(Math.abs(d))}${u}예요. 아낀 코인만큼 좋은 선택이었나요?`, s:`코인을 ${savedC}개 아꼈고 결과 차이는 ${fmt(Math.abs(d))}${u}예요.`};
-  return {c:"mute", t:`1차와 2차의 결과 차이는 ${fmt(Math.abs(d))}${u}예요.`};
+/* ---------- 최종 보고서 & 선생님 갤러리 바로 제출 ---------- */
+const GALLERY_API = "https://gogu.giwa.top/api/upload";
+const GALLERY_URL = "https://gogu.giwa.top/";
+function verdictOf(t12, t8){
+  const f12 = finalOf(tauOf(t12, "hot"), "hot"), f8 = finalOf(tauOf(t8, "hot"), "hot"), d = Math.round((f8-f12)*10)/10;
+  const savedC = costOf(t12) - costOf(t8);
+  const bt8 = finalOf(bestDevice(8, "hot").tau, "hot");
+  if(f8 >= bt8 - 0.05) return {c:"good", t:`8코인 최고 기록(${fmt(bt8)}°C) 달성! 코인을 ${savedC}개 아끼고도 훌륭한 단열 장치를 만들었어요.`, s:`8코인 최고 기록(${fmt(bt8)}°C) 달성!`};
+  if(d >= 0 && savedC > 0) return {c:"good", t:`코인을 ${savedC}개 아끼고도 12코인 장치보다 ${fmt(d)}°C 더 따뜻하게 지켰어요!`};
+  if(savedC > 0) return {c:"cool", t:`코인을 ${savedC}개 아꼈고, 30분 뒤 온도 차이는 ${fmt(Math.abs(d))}°C예요. 아낀 코인만큼 좋은 선택이었나요?`, s:`코인 ${savedC}개 절약 · 온도 차이 ${fmt(Math.abs(d))}°C`};
+  return {c:"mute", t:`12코인 최고(${fmt(f12)}°C)와 8코인 도전(${fmt(f8)}°C)의 차이는 ${fmt(Math.abs(d))}°C예요.`};
 }
 let reportBlobUrl = null;
 function clearReportUrl(){ if(reportBlobUrl){ try{ URL.revokeObjectURL(reportBlobUrl); }catch(_){} reportBlobUrl = null; } }
 function viewFinal(app){
   clearReportUrl();
-  const md = getMode(), oppM = otherMode(), opp = getMode(oppM), cc = modeCols();
-  const [a, b] = S.trials;
-  const fa = finalEval(tauOf(a, S.mode), S.mode), fb = finalEval(tauOf(b, S.mode), S.mode), bare = finalEval(TAU_BARE, S.mode);
-  const v = verdictOf(a, b, S.mode);
+  const cc = modeCols("hot"), b12i = best12Idx(), t12 = S.trials[b12i], t8 = S.trials[2];
+  const f12 = finalOf(tauOf(t12, "hot"), "hot"), f8 = finalOf(tauOf(t8, "hot"), "hot"), bare = finalOf(TAU_BARE, "hot");
+  const v = verdictOf(t12, t8);
   const bg = {good:"var(--goodsoft)", hot:"var(--hotsoft)", cool:"var(--coolsoft)", mute:"var(--card)"}[v.c];
-  const cBox = S.cross.trialIdx === 0 && a.container ? a : b;
-  const evOpp = finalEval(tauOf(cBox, oppM), oppM), bareOpp = finalEval(TAU_BARE, oppM);
+  const cBox = S.cross.trialIdx === b12i && t12.container ? t12 : t8;
+  const evIce = finalEval(tauOf(cBox, "ice"), "ice"), bareIce = finalEval(TAU_BARE, "ice");
   app.innerHTML = `
-  <div class="ttl"><span class="tag" style="background:var(--hot)">최종</span><h2>${md.short} 단열 실험 보고서</h2><span class="chip">1단계 탐구 ${exploredCount()}/${TOTAL_MATS}개</span></div>
+  <div class="ttl"><span class="tag" style="background:var(--hot)">최종</span><h2>단열 실험 보고서</h2><span class="chip">1단계 탐구 ${exploredCount()}/${TOTAL_MATS}개</span></div>
   <div class="big three">
-    <div class="tile"><span class="k">${md.bareLabel}</span><span class="v" style="color:var(--mute)">${bare.shortText}</span></div>
-    <div class="tile"><span class="k" style="color:${cc.t1}">1차 (12코인)</span><span class="v" style="color:${cc.t1}">${fa.shortText}</span><span class="stars">${starStr(starsOf(fa.val, BUDGETS[0], S.mode))}</span><span class="s">예상 ${a.predict}${md.unit} · 코인 ${costOf(a)}개</span></div>
-    <div class="tile main"><span class="k">2차 (8코인)</span><span class="v">${fb.shortText}</span><span class="stars">${starStr(starsOf(fb.val, BUDGETS[1], S.mode))}</span><span class="s">예상 ${b.predict}${md.unit} · 코인 ${costOf(b)}개 · 상위 ${topPct(fb.val, BUDGETS[1], S.mode)}%</span></div>
+    <div class="tile"><span class="k">그냥 둔 고구마</span><span class="v" style="color:var(--mute)">${fmt(bare)}°C</span></div>
+    <div class="tile"><span class="k" style="color:${cc.t2}">12코인 최고 (${b12i+1}차)</span><span class="v" style="color:${cc.t2}">${fmt(f12)}°C</span><span class="stars">${starStr(starsOf(f12, 12, "hot"))}</span><span class="s">코인 ${costOf(t12)}개 · 상위 ${topPct(f12, 12, "hot")}%</span></div>
+    <div class="tile main"><span class="k">8코인 도전</span><span class="v">${fmt(f8)}°C</span><span class="stars">${starStr(starsOf(f8, 8, "hot"))}</span><span class="s">코인 ${costOf(t8)}개 · 8코인 상위 ${topPct(f8, 8, "hot")}%</span></div>
   </div>
   <div class="verdict" style="background:${bg};color:var(--${v.c==="mute"?"ink":v.c})">${v.t}</div>
-  <div class="card" style="margin-bottom:16px"><h3>1차(12코인) vs 2차(8코인) 비교 그래프</h3><div class="chart"><canvas id="chart" role="img" aria-label="1차·2차 비교 그래프"></canvas></div></div>
+  <div class="card" style="margin-bottom:16px"><h3>12코인 vs 8코인 온도 변화 그래프</h3><div class="chart"><canvas id="chart" role="img" aria-label="전체 비교 그래프"></canvas></div></div>
   <div class="g2">
-    <div class="card"><h3 style="margin:0;color:${cc.t1}">1차 (12코인) · ${fa.shortText}</h3><div class="photo">${devImg(a, "1차 장치 단면", {mode:S.mode, arrows:true})}</div>${heatPathHTML(a)}${notesHTML(heatNotes(a))}<h4>고른 재료</h4>${materialsListHTML(a)}<h4>고른 까닭</h4><p>${esc(a.why)}</p></div>
-    <div class="card"><h3 style="margin:0;color:${cc.t2}">2차 (8코인) · ${fb.shortText}</h3><div class="photo">${devImg(b, "2차 장치 단면", {mode:S.mode, arrows:true})}</div>${heatPathHTML(b)}${notesHTML(heatNotes(b))}<h4>고른 재료</h4>${materialsListHTML(b)}<h4>남긴 것과 바뀐 점</h4><p>${esc(b.changes)}</p></div>
+    <div class="card"><h3 style="margin:0;color:${cc.t2}">12코인 최고 (${b12i+1}차) · ${fmt(f12)}°C</h3><div class="photo">${devImg(t12, "12코인 장치 단면", {mode:"hot", arrows:true})}</div>${heatPathHTML(t12)}${notesHTML(heatNotes(t12, "hot"))}<h4>고른 재료</h4>${materialsListHTML(t12)}<h4>${b12i===0?"고른 까닭":"바꾼 점과 까닭"}</h4><p>${esc(b12i===0?t12.why:t12.changes)}</p></div>
+    <div class="card"><h3 style="margin:0;color:${cc.t8}">8코인 도전 · ${fmt(f8)}°C</h3><div class="photo">${devImg(t8, "8코인 장치 단면", {mode:"hot", arrows:true})}</div>${heatPathHTML(t8)}${notesHTML(heatNotes(t8, "hot"))}<h4>고른 재료</h4>${materialsListHTML(t8)}<h4>남긴 것과 바뀐 점</h4><p>${esc(t8.changes)}</p></div>
   </div>
   <div class="card" style="margin-bottom:16px;display:grid;gap:10px">
-    <h3 style="margin:0">4단계 · 반대 물체(${opp.itemFull}) 교차 검증 결과</h3>
-    <p style="margin:0;font-size:17px">${crossFeedbackText(S.cross.pred || "slow", oppM, evOpp, bareOpp)}</p>
-    <div class="principle"><p style="margin:0"><b>공통 원리:</b> 단열은 주변과 물체 사이의 열 이동을 늦추기 때문에, 보온(${md.short})과 보냉(${opp.short}) 모두에 같은 재료가 효과를 냅니다.</p></div>
+    <h3 style="margin:0">5단계 · 내 상자 얼음(보냉) 검증 결과</h3>
+    <p style="margin:0;font-size:17px">${crossFeedbackText(S.cross.pred || "slow", evIce, bareIce)}</p>
+    <div class="principle"><p><b>공통 원리:</b> 단열은 주변과 물체 사이의 열 이동을 늦추기 때문에, 보온(군고구마)과 보냉(얼음) 모두에 같은 재료가 효과를 냅니다.</p></div>
   </div>
-  <div class="card" style="margin-bottom:16px"><h3>8코인 단열 랭킹</h3>${rankHTML(1)}</div>
+  <div class="card" style="margin-bottom:16px"><h3>8코인 단열 랭킹</h3>${rankHTML(2)}</div>
   <div class="card save" id="outcard">
     <h3 style="margin:0">실험을 마치고 알게 된 점</h3>
-    ${helpers(["탐구해 보니 ", "코인이 8개로 줄었을 때 ", "단열은 열의 이동을 ", "보온과 보냉 모두 "])}
+    ${helpers(["탐구해 보니 ", "코인이 8개로 줄었을 때 ", "단열은 열의 이동을 ", "고구마와 얼음 모두 "])}
     <textarea class="txt" id="feel" placeholder="예) 공기층이 많은 재료와 뚜껑 틈새 막기가 효과적이었다. 같은 단열 상자가 군고구마와 얼음을 모두 지킬 수 있다는 것을 알았다.">${esc(S.feel)}</textarea>
-    <p class="sub" style="margin:0">다 쓰고 아래 <b>보고서 이미지 만들기</b>를 누르면 보고서가 한 장의 그림으로 만들어져요.</p>
+    <p class="sub" style="margin:0">다 쓰고 아래 <b>보고서 이미지 만들기</b>를 누르면 한 장의 그림으로 완성되고, <b>선생님 갤러리에 바로 제출</b>할 수 있어요.</p>
     <div id="out" class="save"></div>
   </div>
   <div class="card gamecard"><div><h3>보너스 · 미니게임 ${GAMES.length}가지</h3><p>${GAMES.map(g => g.name).join(", ")}! 실험에서 배운 단열 이야기로 만든 게임이에요.</p></div>
     <button class="btn" id="togame">게임 고르러 가기 →</button></div>`;
   setBar(`<button class="btn sec" id="restart">처음으로</button>`, `<button class="btn" id="make">보고서 이미지 만들기</button>`);
-  addChart($("#chart"), seriesFor(1, S.mode), DUR, S.mode);
-  $("#chart").parentElement.insertAdjacentHTML("afterend", dataTableHTML(1, DUR, S.mode));
+  addChart($("#chart"), seriesFor(2, "hot"), DUR, "hot");
+  $("#chart").parentElement.insertAdjacentHTML("afterend", dataTableHTML(2, DUR, "hot"));
   const ta = $("#feel");
   const upd = val => { S.feel = val; save(); };
   ta.oninput = e => upd(e.target.value);
   bindHelpers($("#outcard"), ta, upd);
-  tap($("#togame"), () => { S.feel = ta.value; save(); go("games", 1); });
-  tap($("#restart"), () => modal("처음 화면으로 갈까요?", "이 기기에 남은 실험 기록이 지워져요. 보고서 이미지를 저장했는지 먼저 확인해 주세요.", "취소", "처음으로",
-    () => { clearReportUrl(); try{localStorage.removeItem(KEY);}catch(e){} saved = null; S = fresh(S.mode); go("start"); }));
+  tap($("#togame"), () => { S.feel = ta.value; save(); go("games", 2); });
+  tap($("#restart"), () => modal("처음 화면으로 갈까요?", "이 기기에 남은 실험 기록이 지워져요. 보고서를 제출하거나 저장했는지 먼저 확인해 주세요.", "취소", "처음으로",
+    () => { clearReportUrl(); try{localStorage.removeItem(KEY);}catch(e){} saved = null; S = fresh(); go("start"); }));
   tap($("#make"), async () => {
     S.feel = ta.value; save();
     if(nchar(S.feel) === 0){ ta.scrollIntoView({block:"center", behavior:"smooth"}); return flash("알게 된 점을 먼저 써 주세요"); }
@@ -2670,13 +2640,47 @@ function viewFinal(app){
       if(!out.isConnected || state !== S){ return; }
       clearReportUrl();
       const url = reportBlobUrl = URL.createObjectURL(blob);
-      const fname = `${md.short} 단열 보고서 ${snapshot.cls}반 ${snapshot.name}.png`.replace(/[\\/:*?"<>|]/g, "");
-      $("#out").innerHTML = `<div class="howsave"><button class="btn blue" id="dl" type="button">이미지 저장하기</button>
-        <span><b>저장이 안 되면</b> 아래 그림을 손가락으로 길게 꾹 → ‘이미지 다운로드’</span></div>
-        <img alt="완성된 단열 실험 보고서" src="${url}">`;
+      const fname = `군고구마 단열 보고서 ${snapshot.cls}반 ${snapshot.name}.png`.replace(/[\\/:*?"<>|]/g, "");
+      $("#out").innerHTML = `<div class="howsave">
+        <button class="btn" id="submitGal" type="button">선생님 갤러리에 바로 제출하기</button>
+        <button class="btn blue" id="dl" type="button">내 기기에 이미지 저장</button>
+        <span id="galStat">제출 버튼을 누르면 선생님 화면에 바로 올라가요.</span>
+      </div>
+      <img alt="완성된 군고구마 단열 실험 보고서" src="${url}">`;
       tap($("#dl"), () => saveImage(blob, url, fname));
+      tap($("#submitGal"), async () => {
+        const sb = $("#submitGal"), stEl = $("#galStat");
+        sb.disabled = true; sb.textContent = "제출하는 중…";
+        try {
+          const meta = {
+            t12: f12, t8: f8, icePct: Math.round(evIce.val*10)/10,
+            explored: exploredCount(), crossPred: snapshot.cross.pred || "",
+            feel: String(snapshot.feel || "").slice(0, 240)
+          };
+          const resp = await fetch(GALLERY_API, {
+            method: "POST",
+            headers: {
+              "Content-Type": "image/png",
+              "X-Class-Id": encodeURIComponent(String(snapshot.cls) + "반"),
+              "X-Author": encodeURIComponent(String(snapshot.name)),
+              "X-Filename": encodeURIComponent(fname),
+              "X-Meta": encodeURIComponent(JSON.stringify(meta))
+            },
+            body: blob
+          });
+          const data = await resp.json().catch(() => ({}));
+          if(!resp.ok || !data.ok) throw new Error(data.error || "제출 실패");
+          sb.textContent = "제출 완료 ✓";
+          stEl.innerHTML = `<b>${esc(snapshot.cls)}반 ${esc(snapshot.name)}</b> 보고서가 선생님 갤러리에 올라갔어요! (<a href="${GALLERY_URL}" target="_blank" rel="noopener">갤러리 보기</a>)`;
+          flash("선생님 갤러리에 제출했어요!", true);
+        } catch(err){
+          sb.disabled = false; sb.textContent = "다시 제출하기";
+          stEl.textContent = `지금 연결이 잠시 안 돼요 (${err.message || "오류"}). 이미지를 저장하거나 잠시 뒤 다시 눌러 주세요.`;
+          flash("제출하지 못했어요. 다시 시도하거나 이미지를 저장해 주세요.");
+        }
+      });
       $("#out").scrollIntoView({behavior:"smooth", block:"start"});
-      flash("보고서 이미지가 완성됐어요!", true);
+      flash("보고서 이미지가 완성됐어요! 선생님 갤러리에 제출해 보세요", true);
     } catch(e){ if(out.isConnected && state === S) flash("이미지를 만들지 못했어요. 한 번 더 눌러 주세요."); }
     btn.disabled = false; btn.textContent = "이미지 다시 만들기";
   });
@@ -4198,11 +4202,13 @@ function viewGame(app){
 /* ---------- 보고서 이미지 (캔버스) ---------- */
 function loadImg(src){ return new Promise(res => { if(!src) return res(null); const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; }); }
 async function buildReport(snapshot){
-  const m = snapshot.mode === "ice" ? "ice" : "hot", isIce = m === "ice";
-  const md = getMode(m), oppM = otherMode(m), opp = getMode(oppM), cc = modeCols(m);
-  const [a, b] = snapshot.trials;
-  const allText = [snapshot.name, a.why, b.changes, snapshot.feel, md.title, opp.itemFull, "군고구마 얼음 단열 실험 보고서 결과 그래프 장치 고른 재료 까닭 바뀐 점 알게 된 점 반대 물체 검증 그냥 둔 1차 2차 예상 상위 교실 온도 남은 분 반 0123456789°C%★☆·"].join(" ")
-    + reasonKeys(a, m).concat(reasonKeys(b, m)).map(k => k[1]).join("") + Object.values(TITLES).join("");
+  const cc = modeCols("hot");
+  const t0 = snapshot.trials[0], t1 = snapshot.trials[1], t8 = snapshot.trials[2];
+  const hasT1 = !!(t1 && t1.done && t1.container);
+  const b12i = hasT1 && finalOf(tauOf(t1, "hot"), "hot") >= finalOf(tauOf(t0, "hot"), "hot") ? 1 : 0;
+  const t12 = b12i === 1 ? t1 : t0;
+  const allText = [snapshot.name, t12.why, t12.changes, t8.changes, snapshot.feel, "군고구마 얼음 단열 실험 보고서 결과 그래프 장치 고른 재료 까닭 바뀐 점 알게 된 점 얼음 검증 그냥 둔 1차 2차 12코인 8코인 예상 상위 교실 온도 남은 분 반 0123456789°C%★☆·"].join(" ")
+    + reasonKeys(t12).concat(reasonKeys(t8)).map(k => k[1]).join("") + Object.values(TITLES).join("");
   try { await Promise.race([Promise.all([document.fonts.load('30px "Jua"', allText), document.fonts.load('20px "Noto Sans KR"', allText), document.fonts.load('700 20px "Noto Sans KR"', allText)]), new Promise(r => setTimeout(r, 3500))]); } catch(e){}
   const W = 1080, P = 48, CW = W - 2*P;
   const c = document.createElement("canvas"); c.width = W; c.height = 7600;
@@ -4210,11 +4216,11 @@ async function buildReport(snapshot){
   const bgC = document.createElement("canvas"); bgC.width = W; bgC.height = c.height;
   const bgc = bgC.getContext("2d");
   const DF = '"Jua", "Noto Sans KR", sans-serif', BF = '"Noto Sans KR", sans-serif';
-  const INK = isIce ? "#132638" : "#2B1A21", SKIN = isIce ? "#16486B" : "#6B2347", ACC = isIce ? "#7DD3FC" : "#F5B238", MAIN = isIce ? "#0284C7" : "#D9481F", LINE = isIce ? "#CDE0EE" : "#EADAC6";
-  bgc.fillStyle = isIce ? "#F0F7FC" : "#FFF6EA"; bgc.fillRect(0, 0, W, c.height);
+  const INK = "#2B1A21", SKIN = "#6B2347", ACC = "#F5B238", MAIN = "#D9481F", LINE = "#EADAC6";
+  bgc.fillStyle = "#FFF6EA"; bgc.fillRect(0, 0, W, c.height);
   let y = 0;
-  const fa = finalEval(tauOf(a, m), m), fb = finalEval(tauOf(b, m), m), bare = finalEval(TAU_BARE, m);
-  const expCnt = Object.keys((snapshot.explored && snapshot.explored[m]) || {}).length;
+  const f12 = finalOf(tauOf(t12, "hot"), "hot"), f8 = finalOf(tauOf(t8, "hot"), "hot"), bare = finalOf(TAU_BARE, "hot");
+  const expCnt = Object.keys((snapshot.explored && snapshot.explored.hot) || {}).length;
   function lines(text, maxW, size, font){
     g.font = `${size}px ${font||BF}`; const out = [];
     String(text||"").split("\n").forEach(par => { let line = ""; for(const ch of par){ const t = line + ch; if(g.measureText(t).width > maxW && line){ out.push(line); line = ch; } else line = t; } out.push(line); });
@@ -4239,21 +4245,21 @@ async function buildReport(snapshot){
   // 머리
   g.fillStyle = SKIN; g.fillRect(0, 0, W, 220);
   g.fillStyle = ACC; g.fillRect(0, 214, W, 8);
-  g.font = `22px ${BF}`; g.fillStyle = isIce ? "#D5ECFA" : "#F4DCCB"; g.textBaseline = "top"; g.textAlign = "left";
-  g.fillText("5학년 과학 · 온도와 열 · 재료 탐구 → 12코인 → 8코인 → 반대 물체 검증", P, 36);
-  g.font = `56px ${DF}`; g.fillStyle = "#FFF5EC"; g.fillText(`${md.short} 단열 실험 보고서`, P, 78);
+  g.font = `22px ${BF}`; g.fillStyle = "#F4DCCB"; g.textBaseline = "top"; g.textAlign = "left";
+  g.fillText("5학년 과학 · 온도와 열 · 재료 탐구 → 12코인 → 8코인 → 얼음 검증", P, 36);
+  g.font = `56px ${DF}`; g.fillStyle = "#FFF5EC"; g.fillText("군고구마 단열 실험 보고서", P, 78);
   g.font = `30px ${DF}`; g.fillStyle = ACC; g.fillText(`${snapshot.cls}반  ${snapshot.name}`, P, 158);
-  g.font = `22px ${BF}`; g.fillStyle = isIce ? "#D5ECFA" : "#F4DCCB"; g.textAlign = "right"; g.fillText(today(), W-P, 164); g.textAlign = "left";
+  g.font = `22px ${BF}`; g.fillStyle = "#F4DCCB"; g.textAlign = "right"; g.fillText(today(), W-P, 164); g.textAlign = "left";
   y = 250;
   cardStart();
-  y += wrap(`미션: ${md.itemFull}(${md.startVal})을 ${md.roomLabel}(${md.roomVal})에서 ${DUR}분 동안 지키는 단열 장치 설계 (1단계 탐구 ${expCnt}/${TOTAL_MATS}개 · 12코인 → 8코인)`, P+28, CW-56, 23, INK, BF, 35);
+  y += wrap(`미션: ${T0}°C 군고구마를 ${DUR}분 지키고 얼음으로 검증하기 (재료 탐구 ${expCnt}/${TOTAL_MATS}개)`, P+28, CW-56, 22, INK, BF, 34);
   cardEnd();
 
   heading("실험 결과 비교");
   const tiles = [
-    {k:md.bareLabel, v:bare.shortText, c:"#76616B"},
-    {k:"1차 (12코인)", v:fa.shortText, c:cc.t1, s:starsOf(fa.val, BUDGETS[0], m), p:a.predict, cost:costOf(a)},
-    {k:"2차 (8코인)", v:fb.shortText, c:"#FFFFFF", s:starsOf(fb.val, BUDGETS[1], m), p:b.predict, cost:costOf(b), main:true}
+    {k:"그냥 둔 고구마", v:fmt(bare)+"°C", c:"#76616B"},
+    {k:`12코인 최고 (${b12i+1}차)`, v:fmt(f12)+"°C", c:cc.t2, s:starsOf(f12, 12, "hot"), p:t12.predict, cost:costOf(t12)},
+    {k:"8코인 도전", v:fmt(f8)+"°C", c:"#FFFFFF", s:starsOf(f8, 8, "hot"), p:t8.predict, cost:costOf(t8), main:true}
   ];
   const tw = (CW - 32)/3, th = 206;
   tiles.forEach((t, i) => {
@@ -4263,36 +4269,35 @@ async function buildReport(snapshot){
     g.font = `28px ${DF}`; g.fillStyle = t.c; g.fillText(t.k, x+22, y+18);
     g.font = `56px ${DF}`; g.fillText(t.v, x+22, y+58);
     if(t.s){ g.font = `28px ${BF}`; g.fillStyle = t.main ? "#FFE08A" : "#E3A008"; g.fillText(starStr(t.s), x+22, y+126);
-      g.font = `20px ${BF}`; g.fillStyle = t.main ? "#EAF6FF" : INK; g.fillText(`예상 ${t.p}${md.unit} · 코인 ${t.cost}개`, x+22, y+168); }
+      g.font = `20px ${BF}`; g.fillStyle = t.main ? "#FFE6DB" : INK; g.fillText(`예상 ${t.p}°C · 코인 ${t.cost}개`, x+22, y+168); }
   });
   y += th + 18;
-  const v = verdictOf(a, b, m);
+  const v = verdictOf(t12, t8);
   g.font = `27px ${DF}`; g.fillStyle = {good:"#1C7F50", hot:"#D9481F", cool:"#2569B8", mute:"#76616B"}[v.c]; g.textBaseline = "top";
   y += wrap(v.s || v.t, P, CW, 27, g.fillStyle, DF, 38) + 4;
 
-  heading(`1차(12코인) vs 2차(8코인) ${md.metricName} 그래프`);
+  heading("12코인 vs 8코인 온도 변화 그래프");
   rr(P, y, CW, 480, 22, "#FFFFFF", LINE);
-  const snapSeries = [
-    {label:md.bareLabel, color:cc.bare, dash:[8,7], tau:TAU_BARE, width:3},
-    {label:"1차 (12코인)", color:cc.t1, tau:tauOf(a, m), width:4},
-    {label:"2차 (8코인)", color:cc.t2, tau:tauOf(b, m), width:5}
-  ];
-  drawChart(g, P+16, y+16, CW-32, 448, snapSeries, DUR, LIGHT, m);
+  const snapSeries = [{label:"그냥 둔 고구마", color:cc.bare, dash:[8,7], tau:TAU_BARE, width:3}];
+  if(t0 && t0.container) snapSeries.push({label:"12코인 1차", color:cc.t1, tau:tauOf(t0, "hot"), width:3.5});
+  if(hasT1) snapSeries.push({label:"12코인 2차", color:cc.t2, tau:tauOf(t1, "hot"), width:4});
+  if(t8 && t8.container) snapSeries.push({label:"8코인 도전", color:cc.t8, tau:tauOf(t8, "hot"), width:5});
+  drawChart(g, P+16, y+16, CW-32, 448, snapSeries, DUR, LIGHT, "hot");
   y += 480;
 
-  const xa = deviceCanvas(a, {mode:m, arrows:true}), xb = deviceCanvas(b, {mode:m, arrows:true});
-  const trialBlock = (tr, n, xs, color, budget) => {
+  const xa = deviceCanvas(t12, {mode:"hot", arrows:true}), xb = deviceCanvas(t8, {mode:"hot", arrows:true});
+  const trialBlock = (tr, label, xs, color, noteTitle, noteText) => {
     y += 30; g.font = `36px ${DF}`; g.fillStyle = color; g.textBaseline = "top"; g.textAlign = "left";
-    g.fillText(`${n}차 장치 (${budget}코인)  ${finalEval(tauOf(tr, m), m).shortText}`, P, y); y += 54;
+    g.fillText(`${label}  ${fmt(finalOf(tauOf(tr, "hot"), "hot"))}°C`, P, y); y += 54;
     cardStart();
     const iw = 470, ih = xs ? iw*xs.height/xs.width : iw*300/420, x0 = P+28, rx = x0 + iw + 28, rw = P + CW - 28 - rx, top = y;
     g.save(); g.beginPath(); g.moveTo(x0+14, y); g.arcTo(x0+iw, y, x0+iw, y+ih, 14); g.arcTo(x0+iw, y+ih, x0, y+ih, 14); g.arcTo(x0, y+ih, x0, y, 14); g.arcTo(x0, y, x0+iw, y, 14); g.closePath(); g.clip();
     g.drawImage(xs, x0, y, iw, ih); g.restore();
-    g.font = `28px ${DF}`; g.fillStyle = INK; g.fillText(n === 1 ? "고른 까닭" : "남긴 것과 바뀐 점", rx, y); y += 44;
-    y += wrap(n === 1 ? tr.why : tr.changes, rx, rw, 24, INK, BF, 38);
+    g.font = `28px ${DF}`; g.fillStyle = INK; g.fillText(noteTitle, rx, y); y += 44;
+    y += wrap(noteText, rx, rw, 24, INK, BF, 38);
     y = Math.max(y, top + ih) + 24;
     g.font = `26px ${DF}`; g.fillStyle = INK; g.fillText("고른 재료", x0, y); y += 40;
-    const keys = reasonKeys(tr, m), colW = (CW - 56 - 24)/2;
+    const keys = reasonKeys(tr), colW = (CW - 56 - 24)/2;
     for(let i = 0; i < keys.length; i += 2){
       [keys[i], keys[i+1]].forEach((kk, j) => {
         if(!kk) return;
@@ -4304,30 +4309,29 @@ async function buildReport(snapshot){
       y += 40;
     }
     y += 8;
-    heatNotes(tr, m).forEach(nt => {
+    heatNotes(tr, "hot").forEach(nt => {
       g.fillStyle = nt.ok ? "#1C7F50" : "#D9481F"; g.beginPath(); g.arc(x0+12, y+15, 12, 0, Math.PI*2); g.fill();
       g.fillStyle = "#fff"; g.font = `700 16px ${BF}`; g.textAlign = "center"; g.fillText(nt.ok ? "✓" : "!", x0+12, y+5); g.textAlign = "left";
       y += wrap(nt.t, x0+36, CW-56-36, 22, nt.ok ? "#1C7F50" : "#B53A18", BF, 32) + 4;
     });
     cardEnd();
   };
-  trialBlock(a, 1, xa, cc.t1, BUDGETS[0]);
-  trialBlock(b, 2, xb, cc.t2, BUDGETS[1]);
+  trialBlock(t12, `12코인 최고 장치 (${b12i+1}차)`, xa, cc.t2, b12i===0 ? "고른 까닭" : "바꾼 점과 까닭", b12i===0 ? t12.why : t12.changes);
+  trialBlock(t8, "8코인 도전 장치", xb, cc.t8, "남긴 것과 바뀐 점", t8.changes);
   xa.width = 0; xa.height = 0; xb.width = 0; xb.height = 0;
 
-  // Step 4 반대 물체 검증 블록
-  const cBox = (snapshot.cross && snapshot.cross.trialIdx === 0 && a.container) ? a : b;
-  const evOpp = finalEval(tauOf(cBox, oppM), oppM), bareOpp = finalEval(TAU_BARE, oppM);
-  heading(`4단계 · 반대 물체(${opp.itemFull}) 교차 검증`);
+  const cBox = (snapshot.cross && snapshot.cross.trialIdx === b12i && t12.container) ? t12 : t8;
+  const evIce = finalEval(tauOf(cBox, "ice"), "ice"), bareIce = finalEval(TAU_BARE, "ice");
+  heading("5단계 · 내 상자 얼음(보냉) 검증");
   cardStart();
-  y += wrap(`같은 상자에 ${opp.itemFull}을 넣은 결과: 내 상자 ${evOpp.text} vs ${opp.bareLabel} ${bareOpp.text}`, P+28, CW-56, 25, "#1C7F50", DF, 38) + 6;
-  y += wrap(`공통 원리: 단열은 열을 만들지 않고 주변과 물체 사이의 열 이동을 늦춥니다. (${md.dirText} / ${opp.dirText})`, P+28, CW-56, 22, INK, BF, 34);
+  y += wrap(`같은 상자에 얼음(0°C)을 넣은 결과: 내 상자 남은 얼음 ${evIce.text} vs 그냥 둔 얼음 ${bareIce.text}`, P+28, CW-56, 25, "#1C7F50", DF, 38) + 6;
+  y += wrap("공통 원리: 단열은 열을 만들지 않고 주변과 물체 사이의 열 이동을 늦춥니다. (고구마 안→밖 / 얼음 밖→안)", P+28, CW-56, 22, INK, BF, 34);
   cardEnd();
 
   heading("실험을 마치고 알게 된 점");
   cardStart(); y += wrap(snapshot.feel, P+28, CW-56, 25, INK, BF, 38); cardEnd();
   y += 10;
-  g.font = `20px ${BF}`; g.fillStyle = "#76616B"; g.textAlign = "center"; g.fillText(`${md.title} · 가상 단열 실험 결과`, W/2, y); g.textAlign = "left";
+  g.font = `20px ${BF}`; g.fillStyle = "#76616B"; g.textAlign = "center"; g.fillText("군고구마 단열 실험실 · 가상 단열 실험 결과", W/2, y); g.textAlign = "left";
   y += 50;
   const out = document.createElement("canvas"); out.width = W; out.height = Math.min(c.height, Math.ceil(y));
   const og = out.getContext("2d"); og.drawImage(bgC, 0, 0); og.drawImage(c, 0, 0);
