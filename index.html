@@ -37,7 +37,7 @@
 @media(prefers-color-scheme:dark){:root[data-phase=ice]:not([data-theme=light]){--bg:#0E1A24;--card:#152533;--ink:#ECF6FD;--mute:#9AB5C9;--line:#274054;--skin:#12364F;--skin2:#1C4E70;--yamsoft:#133146;--hot:#38BDF8;--hotsoft:#133146;--paper:#12212E}}
 @supports (color:light-dark(#000,#fff)){:root[data-phase=ice]{--bg:light-dark(#F2F8FC,#0E1A24);--card:light-dark(#FFFFFF,#152533);--ink:light-dark(#142838,#ECF6FD);--mute:light-dark(#4F677A,#9AB5C9);--line:light-dark(#CCE0EE,#274054);--skin:light-dark(#184666,#12364F);--skin2:light-dark(#235E86,#1C4E70);--yamsoft:light-dark(#E0F2FE,#133146);--hot:light-dark(#0274B3,#38BDF8);--hotsoft:light-dark(#DFF2FE,#133146);--paper:light-dark(#F7FBFF,#12212E)}}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;overscroll-behavior-y:none}
+html,body{margin:0;overscroll-behavior-y:none;overflow-x:clip}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:hidden;overflow-x:clip;-webkit-tap-highlight-color:transparent;caret-color:var(--hot)}
 ::selection{background:var(--yamsoft);color:var(--ink)}
@@ -98,8 +98,9 @@ main{max-width:1240px;margin:0 auto;padding:22px max(20px,3vw,env(safe-area-inse
 .stars{color:#E3A008;letter-spacing:2px;font-size:1.1em}
 .chip{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:4px 12px;font-size:15px;font-weight:700;background:var(--yamsoft)}
 .notes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.notes li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;padding:10px 14px;border-radius:12px;font-size:17px}
-.notes li i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff;font-size:15px;margin-top:1px}
+.notes li{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border-radius:12px;font-size:17px}
+.notes li i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff;font-size:15px;margin-top:1px}
+.notes li>span{flex:1;min-width:0}
 .notes li.ok{background:var(--goodsoft)}.notes li.ok i{background:var(--good)}
 .notes li.no{background:var(--hotsoft)}.notes li.no i{background:var(--hot)}
 textarea.txt{width:100%;min-height:170px;border:2px solid var(--line);border-radius:16px;padding:14px 16px;font-size:18px;line-height:1.7;background:var(--card);resize:vertical}
@@ -206,14 +207,14 @@ html.lock .side.compact .parts{display:none}
 
 <style>
 /* 시작 화면 */
-.hero{background:var(--skin);color:#FFF3E6;margin:-22px calc(50% - 50vw) 0;padding:28px calc(max(0px,50vw - 620px) + max(20px,3vw)) 44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero{background:var(--skin);color:#FFF3E6;margin:-22px calc(50% - 50vw) 0;padding:24px calc(max(0px,50vw - 620px) + max(20px,3vw)) 32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(20px,3.6vw,48px);align-items:center}
 .hero .chip{background:rgba(255,255,255,.14);color:#FFF3E6}
-.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.05;margin:14px 0 10px;color:#FFF3E6}
+.hero h1{font-size:clamp(38px,5.4vw,62px);line-height:1.06;margin:10px 0 10px;color:#FFF3E6}
 .hero h1 em{font-style:normal;color:var(--yam)}
-.hero .lead{font-size:20px;color:#F4DCCB;margin:0 0 22px}
-.conds{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
-.conds span{background:rgba(0,0,0,.18);border-radius:14px;padding:8px 14px;font-size:15px}
-.conds b{display:block;font-family:var(--disp);font-size:26px;font-weight:400;color:var(--yam)}
+.hero .lead{font-size:19px;color:#F4DCCB;margin:0 0 18px}
+.conds{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.conds span{background:rgba(0,0,0,.18);border-radius:12px;padding:7px 12px;font-size:14px}
+.conds b{display:block;font-family:var(--disp);font-size:21px;font-weight:400;color:var(--yam)}
 .login{background:var(--card);color:var(--ink);border-radius:20px;padding:18px;display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:10px;align-items:end}
 .login label{display:grid;gap:4px;font-size:14px;font-weight:700;color:var(--mute)}
 .login input{height:56px;border:2px solid var(--line);border-radius:14px;padding:0 14px;font-size:20px;background:var(--bg);width:100%}
@@ -304,8 +305,9 @@ html.lock .side.compact .parts{display:none}
 .gcard{background:var(--card);color:var(--ink);border-radius:20px;padding:20px 22px;max-width:520px;width:100%;display:grid;gap:12px;max-height:100%;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.4)}
 .gcard h3{font-size:28px;margin:0}
 .gcard ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.gcard li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;font-size:16px;line-height:1.45}
-.gcard li i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff}
+.gcard li{display:flex;gap:10px;align-items:center;font-size:16px;line-height:1.45}
+.gcard li i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff}
+.gcard li>span{flex:1;min-width:0}
 .legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:6px}
 @media(max-width:480px){.legend div{font-size:13px}.legend img{width:40px;height:24px}.gcard{padding:16px}.gcard h3{font-size:24px}}
 .legend div{display:flex;align-items:center;gap:8px;font-size:14px;background:var(--bg);border-radius:10px;padding:4px 8px 4px 4px}
@@ -2455,7 +2457,7 @@ function materialsListHTML(tr, mode){
   return `<ul class="mlist">${reasonKeys(tr, mode).map(([k,nm]) => {
     const id = k === "lid" ? null : k.split(":")[1];
     const src = id ? cardSrc(k[0] === "c" ? "c" : "m", id) : cardSrc("lid", tr.lid, tr.container || "styro");
-    return `<li><span class="sw">${imgTag(src)}</span>${esc(nm)}</li>`; }).join("")}</ul>`;
+    return `<li><span class="sw">${imgTag(src)}</span><span>${esc(nm)}</span></li>`; }).join("")}</ul>`;
 }
 const notesHTML = arr => `<ul class="notes">${arr.map(n => `<li class="${n.ok?"ok":"no"}"><i>${n.ok?"✓":"!"}</i><span>${n.t}</span></li>`).join("")}</ul>`;
 function rankHTML(upToTrial, mode){
