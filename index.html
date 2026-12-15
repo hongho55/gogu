@@ -15,7 +15,7 @@
 <meta name="claude:search" content="초등 5학년 과학 '열과 우리 생활' 단원의 가상 단열 실험 도구입니다. 학생이 코인 12개로 통, 감쌀 재료, 뚜껑을 골라 군고구마 보온 장치를 설계하고, 30분 동안 온도가 내려가는 시뮬레이션을 본 뒤 1차·2차 보고서와 보고서 이미지를 만들고, 마지막에 벽돌깨기·버블·두더지·점프·컵 돌리기·벽 쌓기 등 단열을 주제로 한 미니게임 7가지를 합니다. 자주색 고구마 껍질과 노란 속살 색을 쓴 태블릿용 화면입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=fallback" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:#FFF6EA;--card:#FFFFFF;--ink:#2B1A21;--mute:#76616B;
@@ -236,8 +236,9 @@ html.lock .side.compact .parts{display:none}
 .plan .card{display:grid;gap:12px;align-content:start}
 .plan h3{display:flex;align-items:center;gap:10px}
 .plan ol{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s var(--start)}
-.plan li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;font-size:18px;background:var(--bg);border-radius:14px;padding:10px 14px}
-.plan li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--yam);color:#3B1428;font-family:var(--disp);font-size:20px;display:grid;place-items:center}
+.plan li{counter-increment:s;display:flex;gap:12px;align-items:flex-start;font-size:17.5px;line-height:1.55;background:var(--bg);border-radius:14px;padding:12px 14px}
+.plan li::before{content:counter(s);flex:none;width:36px;height:36px;border-radius:50%;background:var(--yam);color:#3B1428;font-family:var(--disp);font-size:19px;display:grid;place-items:center;margin-top:1px}
+.plan li>span{flex:1;min-width:0}
 .rules{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 @media(max-width:760px){.plan{grid-template-columns:1fr}}
 </style>
@@ -1809,14 +1810,14 @@ function viewIntro(app){
   <div class="plan">
     <div class="card"><h3><span class="tag">1부 · 군고구마</span>따뜻하게 지켜라! (85°C · 교실 18°C)</h3>
       <ol style="--start:0">
-        <li><b>재료 탐구실</b>에서 가격 없이 재료를 하나씩 비교해 성질을 찾아요.</li>
-        <li><b>12코인</b> 1·2차로 최고 기록(<b>${bt12Hot}</b>)에 도전해요. 1차에서 달성하면 바로 8코인으로 넘어가요.</li>
-        <li>예산이 줄어든 <b>8코인</b>으로 재설계해 최고 기록(<b>${bt8Hot}</b>)에 도전해요.</li>
+        <li><span><b>재료 탐구실</b>에서 가격 없이 재료를 하나씩 비교해 성질을 찾아요.</span></li>
+        <li><span><b>12코인</b> 1·2차로 최고 기록(<b>${bt12Hot}</b>)에 도전해요. 1차에서 달성하면 바로 8코인으로 넘어가요.</span></li>
+        <li><span>예산이 줄어든 <b>8코인</b>으로 재설계해 최고 기록(<b>${bt8Hot}</b>)에 도전해요.</span></li>
       </ol></div>
     <div class="card"><h3><span class="tag" style="background:var(--icy)">2부 · 얼음</span>녹지 않게 지켜라! (0°C · 여름 교실 28°C)</h3>
       <ol style="--start:3">
-        <li>고구마를 마친 뒤, <b>얼음도 똑같이</b> 재료 탐구 → 12코인(최고 <b>${bt12Ice}</b>) → 8코인(최고 <b>${bt8Ice}</b>)을 진행해요.</li>
-        <li>군고구마와 얼음에서 열 이동 방향과 단열 원리가 어떻게 같은지 정리해 선생님 갤러리에 제출해요.</li>
+        <li><span>고구마를 마친 뒤, <b>얼음도 똑같이</b> 재료 탐구 → 12코인(최고 <b>${bt12Ice}</b>) → 8코인(최고 <b>${bt8Ice}</b>)을 진행해요.</span></li>
+        <li><span>군고구마와 얼음에서 열 이동 방향과 단열 원리가 어떻게 같은지 정리해 선생님 갤러리에 제출해요.</span></li>
       </ol></div>
   </div>`;
   setBar(`<button class="btn sec" id="back">처음 화면</button>`, `<button class="btn" id="next">1부 · 고구마 재료 탐구 시작 →</button>`);
